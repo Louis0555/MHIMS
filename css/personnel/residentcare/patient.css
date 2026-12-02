@@ -54,9 +54,12 @@
 
 /* Filter Row Toolbar */
 .residentcare-toolbar {
+  position: relative;
+  z-index: 20;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
+  min-height: 36px;
   margin-bottom: 16px;
   gap: 16px;
   flex-wrap: wrap;
@@ -64,22 +67,34 @@
 
 .filter-group {
   display: flex;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  flex: 0 1 auto;
+  width: max-content;
   align-items: center;
+  justify-content: center;
   gap: 14px;
   flex-wrap: wrap;
+  min-width: 0;
+  transform: translate(-50%, -50%);
 }
 
 .filter-label {
+  position: absolute;
+  top: 50%;
+  left: 0;
   font-size: 15px;
   font-weight: 700;
   color: #4b5563;
-  margin-right: 274px;
+  transform: translateY(-50%);
 }
 
 /* Segmented Filter Control Group */
 .filter-controls-wrap {
   display: inline-flex;
   align-items: stretch;
+  flex-wrap: nowrap;
 }
 
 .filter-controls-wrap>.filter-btn,

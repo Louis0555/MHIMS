@@ -1,9 +1,29 @@
 document.addEventListener("DOMContentLoaded", () => {
+  type MaternaEventCategory = "appointment" | "vaccine" | "lab" | "event";
+  type MaternaCalendarEvent = {
+    id: string;
+    date: string;
+    title: string;
+    category: MaternaEventCategory;
+    time?: string;
+    midwife?: string;
+    description?: string;
+  };
+
   const monthLabel = document.getElementById("monthLabel");
   const calendarGrid = document.getElementById("calendarGrid");
   const searchInput = document.getElementById("calendarSearch");
   const modal = document.getElementById("eventModal");
-  const form = document.getElementById("eventForm");
+  const eventModalTitle = document.getElementById("eventModalTitle");
+  const eventModalDescription = document.getElementById("eventModalDescription");
+  const eventSubmitButton = document.getElementById("eventSubmitButton") as HTMLButtonElement;
+  const form = document.getElementById("eventForm") as HTMLFormElement;
+  const eventCategory = document.getElementById("eventCategory") as HTMLSelectElement;
+  const eventTitle = document.getElementById("eventTitle") as HTMLInputElement;
+  const eventDate = document.getElementById("eventDate") as HTMLInputElement;
+  const eventTime = document.getElementById("eventTime") as HTMLSelectElement;
+  const eventMidwife = document.getElementById("eventMidwife") as HTMLInputElement;
+  const eventNotes = document.getElementById("eventNotes") as HTMLTextAreaElement;
   const emptyDayModal = document.getElementById("emptyDayModal");
   const emptyDayNumber = document.getElementById("emptyDayNumber");
   const emptyDayLabel = document.getElementById("emptyDayLabel");
@@ -13,18 +33,21 @@ document.addEventListener("DOMContentLoaded", () => {
   const eventDayLabel = document.getElementById("eventDayLabel");
 
   let viewDate = new Date(2026, 9, 1);
-  let events = [
-    { date: "2026-10-02", title: "Report - Week 1", category: "appointment" },
-    { date: "2026-10-06", title: "Midwife Event", category: "event" },
-    { date: "2026-10-06", title: "Vaccine Shot", category: "vaccine" },
-    { date: "2026-10-12", title: "Midwife Event", category: "event" },
-    { date: "2026-10-12", title: "Vaccine Shot", category: "vaccine" },
-    { date: "2026-10-13", title: "Lab Screening", category: "lab" },
-    { date: "2026-10-17", title: "Lab Screening", category: "lab" },
-    { date: "2026-10-24", title: "Midwife Meeting", category: "event", time: "1:30 PM", description: "Midwife: Jennie Kim" },
-    { date: "2026-10-25", title: "Vaccine Shot", category: "vaccine" },
-    { date: "2026-10-30", title: "Report - Week 4", category: "appointment" },
-    { date: "2026-10-30", title: "Vaccine Shot", category: "vaccine" }
+  let selectedDateKey: string | null = null;
+  let editingEventId: string | null = null;
+  let eventSequence = 0;
+  let events: MaternaCalendarEvent[] = [
+    { id: "materna-1", date: "2026-10-02", title: "Report - Week 1", category: "appointment" },
+    { id: "materna-2", date: "2026-10-06", title: "Midwife Event", category: "event" },
+    { id: "materna-3", date: "2026-10-06", title: "Vaccine Shot", category: "vaccine" },
+    { id: "materna-4", date: "2026-10-12", title: "Midwife Event", category: "event" },
+    { id: "materna-5", date: "2026-10-12", title: "Vaccine Shot", category: "vaccine" },
+    { id: "materna-6", date: "2026-10-13", title: "Lab Screening", category: "lab" },
+    { id: "materna-7", date: "2026-10-17", title: "Lab Screening", category: "lab" },
+    { id: "materna-8", date: "2026-10-24", title: "Midwife Meeting", category: "event", time: "1:30 PM", midwife: "Jennie Kim" },
+    { id: "materna-9", date: "2026-10-25", title: "Vaccine Shot", category: "vaccine" },
+    { id: "materna-10", date: "2026-10-30", title: "Report - Week 4", category: "appointment" },
+    { id: "materna-11", date: "2026-10-30", title: "Vaccine Shot", category: "vaccine" }
   ];
 
   const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -34,29 +57,35 @@ document.addEventListener("DOMContentLoaded", () => {
     lab: "Screening",
     event: "Meeting"
   };
+  const categoryIcons: Record<MaternaEventCategory, string> = {
+    appointment: "mdi:calendar-check",
+    vaccine: "mdi:needle",
+    lab: "mdi:flask",
+    event: "mdi:account-group"
+  };
   const weekdayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
-  function toDateKey(year, month, day) {
+  function toDateKey(year: number, month: number, day: number): string {
     return `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
   }
 
-  function setDayHeading(date, numberElement, labelElement) {
+  function setDayHeading(date: Date, numberElement: HTMLElement, labelElement: HTMLElement): void {
     numberElement.textContent = String(date.getDate());
     labelElement.textContent = `${monthNames[date.getMonth()]} ${date.getFullYear()} • ${weekdayNames[date.getDay()]}`.toUpperCase();
   }
 
-  function renderEventDay(date, dayEvents) {
+  function renderEventDay(date: Date, dayEvents: MaternaCalendarEvent[]): void {
     setDayHeading(date, eventDayNumber, eventDayLabel);
     eventDayList.replaceChildren();
 
     dayEvents.forEach(event => {
       const card = document.createElement("div");
-      card.className = "day-event-card";
+      card.className = `day-event-card ${event.category}`;
 
       const icon = document.createElement("span");
-      icon.className = "day-event-icon";
+      icon.className = `day-event-icon ${event.category}`;
       icon.setAttribute("aria-hidden", "true");
-      icon.innerHTML = '<iconify-icon icon="mdi:calendar-check" width="22" height="22"></iconify-icon>';
+      icon.innerHTML = `<iconify-icon icon="${categoryIcons[event.category]}" width="22" height="22"></iconify-icon>`;
 
       const details = document.createElement("div");
       details.className = "day-event-details";
@@ -70,6 +99,12 @@ document.addEventListener("DOMContentLoaded", () => {
       title.textContent = event.title;
 
       details.append(type, title);
+      if (event.midwife) {
+        const midwife = document.createElement("span");
+        midwife.className = "day-event-description";
+        midwife.textContent = `Midwife: ${event.midwife}`;
+        details.appendChild(midwife);
+      }
       if (event.description) {
         const description = document.createElement("span");
         description.className = "day-event-description";
@@ -87,12 +122,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const actions = document.createElement("div");
       actions.className = "day-event-actions";
-      actions.setAttribute("aria-hidden", "true");
-      const deleteLabel = document.createElement("span");
-      deleteLabel.textContent = "Delete";
-      const editLabel = document.createElement("span");
-      editLabel.textContent = "Edit";
-      actions.append(deleteLabel, editLabel);
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.dataset.action = "delete";
+      deleteButton.dataset.eventId = event.id;
+      deleteButton.setAttribute("aria-label", `Delete ${event.title}`);
+      deleteButton.textContent = "Delete";
+      const editButton = document.createElement("button");
+      editButton.type = "button";
+      editButton.dataset.action = "edit";
+      editButton.dataset.eventId = event.id;
+      editButton.setAttribute("aria-label", `Edit ${event.title}`);
+      editButton.textContent = "Edit";
+      actions.append(deleteButton, editButton);
       card.appendChild(actions);
 
       eventDayList.appendChild(card);
@@ -101,7 +143,7 @@ document.addEventListener("DOMContentLoaded", () => {
     eventDayModal.classList.add("open");
   }
 
-  function renderCalendar() {
+  function renderCalendar(): void {
     const year = viewDate.getFullYear();
     const month = viewDate.getMonth();
     monthLabel.textContent = `${monthNames[month]} ${year}`;
@@ -129,28 +171,84 @@ document.addEventListener("DOMContentLoaded", () => {
         .forEach(event => {
           const pill = document.createElement("span");
           pill.className = `event-pill ${event.category}`;
-          pill.textContent = event.title;
           pill.title = event.title;
+          const icon = document.createElement("iconify-icon");
+          icon.setAttribute("icon", categoryIcons[event.category]);
+          icon.setAttribute("aria-hidden", "true");
+          const title = document.createElement("span");
+          title.textContent = event.title;
+          pill.append(icon, title);
           stack.appendChild(pill);
         });
       calendarGrid.appendChild(cell);
     }
   }
 
+  function clearEditTimeOption(): void {
+    eventTime.querySelector('option[data-edit-time-option]')?.remove();
+  }
+
+  function setEditTime(value: string | undefined): void {
+    clearEditTimeOption();
+    if (value && !Array.from(eventTime.options).some(option => option.value === value)) {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = value;
+      option.dataset.editTimeOption = "true";
+      eventTime.appendChild(option);
+    }
+    eventTime.value = value || "";
+  }
+
+  function openAddModal(dateKey: string | null = selectedDateKey): void {
+    editingEventId = null;
+    clearEditTimeOption();
+    form.reset();
+    eventModalTitle.textContent = "ADD EVENT";
+    eventModalDescription.textContent = "Add an event";
+    eventSubmitButton.textContent = "Save Event";
+    eventDate.value = dateKey || toDateKey(viewDate.getFullYear(), viewDate.getMonth(), 1);
+    eventDayModal.classList.remove("open");
+    modal.classList.add("open");
+  }
+
+  function openEditModal(event: MaternaCalendarEvent): void {
+    editingEventId = event.id;
+    clearEditTimeOption();
+    form.reset();
+    eventCategory.value = event.category;
+    eventCategory.dispatchEvent(new Event("mhims:select-sync"));
+    eventTitle.value = event.title;
+    eventDate.value = event.date;
+    setEditTime(event.time);
+    eventMidwife.value = event.midwife || "";
+    eventNotes.value = event.description || "";
+    eventModalTitle.textContent = "EDIT EVENT";
+    eventModalDescription.textContent = "Update event details";
+    eventSubmitButton.textContent = "Update Event";
+    eventDayModal.classList.remove("open");
+    modal.classList.add("open");
+    eventTitle.focus();
+  }
+
   document.getElementById("prevMonth").addEventListener("click", () => {
     viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1);
+    selectedDateKey = null;
     renderCalendar();
   });
   document.getElementById("nextMonth").addEventListener("click", () => {
     viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1);
+    selectedDateKey = null;
     renderCalendar();
   });
   searchInput.addEventListener("input", renderCalendar);
   calendarGrid.addEventListener("click", event => {
-    const cell = event.target.closest(".calendar-day");
-    if (!cell) return;
+    if (!(event.target instanceof Element)) return;
+    const cell = event.target.closest<HTMLElement>(".calendar-day");
+    if (!cell?.dataset.date) return;
 
     const selectedDate = new Date(`${cell.dataset.date}T00:00:00`);
+    selectedDateKey = cell.dataset.date;
     const dayEvents = events.filter(calendarEvent => calendarEvent.date === cell.dataset.date);
     if (dayEvents.length) {
       renderEventDay(selectedDate, dayEvents);
@@ -161,10 +259,7 @@ document.addEventListener("DOMContentLoaded", () => {
     emptyDayModal.classList.add("open");
   });
 
-  document.getElementById("openEventModal").addEventListener("click", () => {
-    form.reset();
-    modal.classList.add("open");
-  });
+  document.getElementById("openEventModal").addEventListener("click", () => openAddModal());
   document.querySelectorAll("[data-close-modal]").forEach(button => {
     button.addEventListener("click", () => modal.classList.remove("open"));
   });
@@ -183,7 +278,58 @@ document.addEventListener("DOMContentLoaded", () => {
   eventDayModal.addEventListener("click", event => {
     if (event.target === eventDayModal) eventDayModal.classList.remove("open");
   });
-  form.addEventListener("submit", event => event.preventDefault());
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    const existingEvent = events.find(calendarEvent => calendarEvent.id === editingEventId);
+    const savedEvent: MaternaCalendarEvent = {
+      id: existingEvent?.id || `materna-${Date.now()}-${++eventSequence}`,
+      date: eventDate.value,
+      title: eventTitle.value.trim(),
+      category: eventCategory.value as MaternaEventCategory,
+      time: eventTime.value && eventTime.value !== "00:00 - 00:00" ? eventTime.value : undefined,
+      midwife: eventMidwife.value.trim() || undefined,
+      description: eventNotes.value.trim() || undefined
+    };
+
+    events = editingEventId
+      ? events.map(calendarEvent => calendarEvent.id === editingEventId ? savedEvent : calendarEvent)
+      : [...events, savedEvent];
+    clearEditTimeOption();
+    selectedDateKey = savedEvent.date;
+    viewDate = new Date(`${savedEvent.date}T00:00:00`);
+    modal.classList.remove("open");
+    renderCalendar();
+    const dayEvents = events.filter(calendarEvent => calendarEvent.date === savedEvent.date);
+    if (dayEvents.length) renderEventDay(new Date(`${savedEvent.date}T00:00:00`), dayEvents);
+    editingEventId = null;
+  });
+
+  eventDayList.addEventListener("click", event => {
+    if (!(event.target instanceof Element)) return;
+    const actionButton = event.target.closest<HTMLButtonElement>("button[data-action]");
+    const eventId = actionButton?.dataset.eventId;
+    if (!actionButton || !eventId) return;
+
+    const selectedEvent = events.find(calendarEvent => calendarEvent.id === eventId);
+    if (!selectedEvent) return;
+
+    if (actionButton.dataset.action === "edit") {
+      openEditModal(selectedEvent);
+    } else if (actionButton.dataset.action === "delete" && window.confirm(`Delete "${selectedEvent.title}"?`)) {
+      events = events.filter(calendarEvent => calendarEvent.id !== eventId);
+      renderCalendar();
+      const dayEvents = events.filter(calendarEvent => calendarEvent.date === selectedEvent.date);
+      if (dayEvents.length) {
+        renderEventDay(new Date(`${selectedEvent.date}T00:00:00`), dayEvents);
+      } else {
+        eventDayModal.classList.remove("open");
+        setDayHeading(new Date(`${selectedEvent.date}T00:00:00`), emptyDayNumber, emptyDayLabel);
+        emptyDayModal.classList.add("open");
+      }
+    }
+  });
 
   renderCalendar();
 });

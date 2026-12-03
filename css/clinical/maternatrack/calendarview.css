@@ -238,7 +238,7 @@ button, input, select { font: inherit; }
   max-width: 100%; border-radius: 5px; color: #fff; padding: 3px 6px;
   font-size: 10px; line-height: 1; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.event-pill.appointment { background: #347dbb; }
+.event-pill.appointment { background: #3074b0; }
 .event-pill.vaccine { background: #25b875; }
 .event-pill.lab { background: #efb21d; }
 .event-pill.event { background: #31b7ad; }
@@ -248,17 +248,17 @@ button, input, select { font: inherit; }
 .calendar-legend { display: flex; align-items: center; justify-content: center; gap: 27px; border-top: 1px solid #edf0f4; }
 .legend-item { display: flex; align-items: center; gap: 6px; color: #293a54; font-size: 11px; font-weight: 700; }
 .legend-dot { width: 10px; height: 10px; border-radius: 2px; }
-.legend-dot.appointment { background: #347dbb; } .legend-dot.vaccine { background: #25b875; }
+.legend-dot.appointment { background: #3074b0; } .legend-dot.vaccine { background: #25b875; }
 .legend-dot.lab { background: #efb21d; } .legend-dot.event { background: #31b7ad; }
 
 .modal-backdrop { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; background: rgba(16,29,86,.28); }
 .modal-backdrop.open { display: flex; }
-.event-modal { width: 490px; max-width: 100vw; max-height: calc(100dvh - 24px); border-radius: 8px; background: #fff; box-shadow: 0 14px 40px rgba(16,29,86,.25); overflow: auto; }
+.event-modal { width: 574px; max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); border-radius: 8px; background: #fff; box-shadow: 0 14px 40px rgba(16,29,86,.25); overflow: auto; }
 .modal-header { min-height: 58px; padding: 6px 20px 6px 24px; display: flex; align-items: center; justify-content: space-between; background: var(--navy); color: #fff; }
 .modal-header h2 { margin: 0; font-size: 20px; line-height: 1.15; font-weight: 800; }
 .modal-header p { margin: 3px 0 0; font-size: 15px; line-height: 1.15; font-weight: 500; }
 .modal-close { width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 4px; background: #4b5984; color: #fff; cursor: pointer; font-size: 30px; line-height: 1; }
-.event-form { display: grid; gap: 16px; padding: 22px 32px 42px 40px; }
+.event-form { display: grid; gap: 20px; padding: 22px 48px 36px; }
 .event-form label { display: grid; gap: 7px; color: #414141; font-size: 16px; line-height: 1.2; font-weight: 700; }
 .event-form input, .event-form select, .event-form textarea {
   width: 100%; min-width: 0; border: 1px solid var(--navy); border-radius: 5px;
@@ -266,10 +266,88 @@ button, input, select { font: inherit; }
 }
 .event-form input, .event-form select { height: 38px; }
 .event-form input::placeholder, .event-form textarea::placeholder { color: #999; opacity: 1; }
-.event-fields-row { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; }
+.event-fields-row { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
 .event-form textarea { min-height: 68px; resize: vertical; }
 .modal-footer { min-height: 51px; display: flex; align-items: center; justify-content: flex-end; padding: 12px 25px; border-top: 1px solid #e9e5e0; }
 .btn-close-event { min-width: 116px; height: 38px; border: 0; border-radius: 9px; background: #e5a82f; color: #fff; font-size: 16px; font-weight: 800; cursor: pointer; }
+
+@media (min-width: 481px) {
+  body.calendar-view-page #eventModal .event-modal {
+    width: 574px;
+    max-width: calc(100vw - 24px);
+  }
+
+  body.calendar-view-page #eventModal .modal-header {
+    min-height: 72px;
+    padding: 9px 30px 9px 34px;
+  }
+
+  body.calendar-view-page #eventModal .modal-header h2 {
+    font-size: 22px;
+  }
+
+  body.calendar-view-page #eventModal .modal-header p {
+    font-size: 17px;
+  }
+
+  body.calendar-view-page #eventModal .modal-close {
+    width: 38px;
+    height: 38px;
+    font-size: 30px;
+  }
+
+  body.calendar-view-page #eventModal .event-form {
+    gap: 20px;
+    padding: 24px 47px 36px 50px;
+  }
+
+  body.calendar-view-page #eventModal .event-form label {
+    gap: 7px;
+    color: #111;
+    font-size: 16px;
+    line-height: 1.2;
+  }
+
+  body.calendar-view-page #eventModal .event-form input,
+  body.calendar-view-page #eventModal .event-form select,
+  body.calendar-view-page #eventModal .event-form textarea {
+    border-color: var(--navy);
+    color: #555;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  body.calendar-view-page #eventModal .event-form input,
+  body.calendar-view-page #eventModal .event-form select {
+    height: 42px;
+    padding: 7px 14px;
+  }
+
+  body.calendar-view-page #eventModal .event-form textarea {
+    min-height: 78px;
+    padding: 8px 14px;
+  }
+
+  body.calendar-view-page #eventModal .event-fields-row {
+    gap: 40px;
+  }
+
+  body.calendar-view-page #eventModal .modal-footer {
+    min-height: 78px;
+    padding: 12px 36px;
+  }
+
+  body.calendar-view-page #eventModal .btn-cancel-event {
+    min-height: 42px;
+    font-size: 14px;
+  }
+
+  body.calendar-view-page #eventModal .btn-save-event {
+    width: 132px;
+    height: 42px;
+    font-size: 16px;
+  }
+}
 
 .empty-day-backdrop { position: fixed; inset: 0; z-index: 101; display: none; align-items: center; justify-content: center; background: rgba(16,29,86,.28); }
 .empty-day-backdrop.open { display: flex; }
@@ -294,14 +372,21 @@ button, input, select { font: inherit; }
 .event-day-list { min-height: 97px; display: flex; flex-direction: column; gap: 8px; padding: 13px 28px 30px; }
 .day-event-card { min-height: 53px; display: grid; grid-template-columns: 36px minmax(0, 1fr) auto auto; align-items: center; gap: 10px; padding: 7px 10px; border: 1px solid #aeb8c9; border-radius: 4px; box-shadow: 0 1px 3px rgba(16,29,86,.16); }
 .day-event-icon { width: 36px; height: 32px; display: grid; place-items: center; border-radius: 4px; background: #19b9a7; color: #fff; }
+.day-event-icon.appointment { background: #3074b0; }
+.day-event-icon.vaccine { background: #25b875; }
+.day-event-icon.lab { background: #efb21d; }
+.day-event-icon.event { background: #31b7ad; }
 .day-event-details { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .day-event-type { color: var(--navy); font-size: 10px; line-height: 1; font-weight: 800; text-transform: uppercase; }
 .day-event-title { overflow: hidden; color: #d09518; font-size: 10px; line-height: 1.1; font-weight: 800; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
 .day-event-description { overflow: hidden; color: #555; font-size: 8px; line-height: 1.1; text-overflow: ellipsis; white-space: nowrap; }
 .day-event-time { color: var(--navy); font-size: 10px; font-weight: 800; white-space: nowrap; }
 .day-event-actions { display: flex; gap: 6px; font-size: 9px; font-weight: 700; white-space: nowrap; }
-.day-event-actions span:first-child { color: #e54848; }
-.day-event-actions span:last-child { color: #20a85a; }
+.day-event-actions button { padding: 0; border: 0; background: transparent; font: inherit; cursor: pointer; }
+.day-event-actions [data-action="delete"] { color: #e54848; }
+.day-event-actions [data-action="edit"] { color: #20a85a; }
+.day-event-actions button:hover { text-decoration: underline; }
+.day-event-actions button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .event-day-footer { min-height: 46px; display: flex; align-items: center; justify-content: flex-end; padding: 5px 20px; border-top: 1px solid #ece8e2; }
 .btn-close-event-day { min-width: 90px; height: 28px; border: 0; border-radius: 8px; background: #e5a82f; color: #fff; font-size: 12px; font-weight: 800; cursor: pointer; }
 
@@ -313,9 +398,9 @@ button, input, select { font: inherit; }
 }
 
 @media (max-width: 480px) {
-  .event-modal { width: 100vw; max-height: 100dvh; border-radius: 0; }
-  .event-form { gap: 14px; padding: 20px 24px 30px; }
-  .event-fields-row { gap: 14px; }
+  body.calendar-view-page #eventModal .event-modal { width: 100vw; max-width: 100vw; max-height: 100dvh; border-radius: 0; }
+  body.calendar-view-page #eventModal .event-form { gap: 14px; padding: 20px 24px 30px; }
+  body.calendar-view-page #eventModal .event-fields-row { gap: 14px; }
   .modal-footer { padding-right: 24px; }
   .event-day-list { padding-right: 12px; padding-left: 12px; }
   .day-event-card { grid-template-columns: 32px minmax(0, 1fr) auto; gap: 7px; padding: 7px; }
@@ -324,5 +409,5 @@ button, input, select { font: inherit; }
 }
 
 @media (max-width: 360px) {
-  .event-fields-row { grid-template-columns: 1fr; }
+  body.calendar-view-page #eventModal .event-fields-row { grid-template-columns: 1fr; }
 }

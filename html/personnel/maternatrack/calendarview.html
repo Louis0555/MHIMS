@@ -15,7 +15,7 @@
 <script type="module" src="../../../js/clinical/maternatrack/calendarview.ts?mhims-page=personnel-maternatrack-calendarview" defer></script>
   <script type="module" src="../../../js/logout.ts" data-mhims-global defer></script>
 </head>
-<body>
+<body class="calendar-view-page">
   <div class="dashboard-layout">
     <aside class="sidebar">
 
@@ -118,13 +118,13 @@
       <div class="modal-header">
         <div>
           <h2 id="eventModalTitle">ADD EVENT</h2>
-          <p>Add an event</p>
+          <p id="eventModalDescription">Add an event</p>
         </div>
         <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
       </div>
       <form class="event-form" id="eventForm">
         <label for="eventCategory">Event Type
-          <select id="eventCategory">
+          <select id="eventCategory" required>
             <option value="" selected>Select Event</option>
             <option value="appointment">Appointment</option>
             <option value="vaccine">Vaccine Shot</option>
@@ -133,11 +133,11 @@
           </select>
         </label>
         <label for="eventTitle">Event Title
-          <input type="text" id="eventTitle" placeholder="e.g Hihi">
+          <input type="text" id="eventTitle" placeholder="e.g Hihi" required>
         </label>
         <div class="event-fields-row">
           <label for="eventDate">Date
-            <input type="date" id="eventDate">
+            <input type="date" id="eventDate" required>
           </label>
           <label for="eventTime">Time
             <select id="eventTime">
@@ -153,11 +153,17 @@
             </select>
           </label>
         </div>
+        <label for="eventMidwife">Midwife
+          <input type="text" id="eventMidwife" placeholder="e.g La Lisa Manoban">
+        </label>
         <label for="eventNotes">Notes
-          <textarea id="eventNotes" placeholder="Saka tung kading ka tung ting"></textarea>
+          <textarea id="eventNotes" placeholder="Additional Remarks"></textarea>
         </label>
       </form>
-      <div class="modal-footer"><button type="button" class="btn-close-event" data-close-modal>Close</button></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel-event" data-close-modal>Cancel</button>
+        <button type="submit" form="eventForm" id="eventSubmitButton" class="btn-save-event">Save Event</button>
+      </div>
     </div>
   </div>
   <div class="empty-day-backdrop" id="emptyDayModal" role="dialog" aria-modal="true" aria-labelledby="emptyDayNumber" aria-describedby="emptyDayMessage">

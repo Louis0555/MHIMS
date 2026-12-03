@@ -9,7 +9,7 @@ type InterventionCategory =
   | "home-visit"
   | "report";
 
-type InterventionStatus = "Scheduled" | "In Progress" | "Completed";
+type InterventionStatus = "Upcoming" | "In Progress" | "Completed";
 
 interface CalendarEvent {
   id: string;
@@ -56,15 +56,15 @@ document.addEventListener("DOMContentLoaded", () => {
   let events: CalendarEvent[] = [
     { id: "nutri-1", date: "2026-10-05", title: "Vitamin A Distribution", category: "vitamin-a", status: "Completed" },
     { id: "nutri-2", date: "2026-10-05", title: "Report - Week 1", category: "report", status: "Completed" },
-    { id: "nutri-3", date: "2026-10-10", title: "Home Visit", category: "home-visit", status: "Scheduled" },
-    { id: "nutri-4", date: "2026-10-10", title: "Feeding - Week 2", category: "feeding", status: "Scheduled" },
-    { id: "nutri-5", date: "2026-10-14", title: "BNS Meeting", category: "appointment", time: "13:00 - 14:00", description: "Barangay Nutrition Scholar meeting", status: "Scheduled" },
-    { id: "nutri-6", date: "2026-10-17", title: "Deworming", category: "deworming", status: "Scheduled" },
-    { id: "nutri-7", date: "2026-10-17", title: "Follow-up: 2nd Dose", category: "follow-up", status: "Scheduled" },
+    { id: "nutri-3", date: "2026-10-10", title: "Home Visit", category: "home-visit", status: "Upcoming" },
+    { id: "nutri-4", date: "2026-10-10", title: "Feeding - Week 2", category: "feeding", status: "Upcoming" },
+    { id: "nutri-5", date: "2026-10-14", title: "BNS Meeting", category: "appointment", time: "13:00 - 14:00", description: "Barangay Nutrition Scholar meeting", status: "Upcoming" },
+    { id: "nutri-6", date: "2026-10-17", title: "Deworming", category: "deworming", status: "Upcoming" },
+    { id: "nutri-7", date: "2026-10-17", title: "Follow-up: 2nd Dose", category: "follow-up", status: "Upcoming" },
     { id: "nutri-8", date: "2026-10-20", title: "Feeding - Week 3", category: "feeding", status: "In Progress" },
-    { id: "nutri-9", date: "2026-10-30", title: "Report - Week 4", category: "report", status: "Scheduled" },
-    { id: "nutri-10", date: "2026-10-30", title: "Appointment", category: "appointment", status: "Scheduled" },
-    { id: "nutri-11", date: "2026-10-30", title: "Vitamin A", category: "vitamin-a", status: "Scheduled" }
+    { id: "nutri-9", date: "2026-10-30", title: "Report - Week 4", category: "report", status: "Upcoming" },
+    { id: "nutri-10", date: "2026-10-30", title: "Appointment", category: "appointment", status: "Upcoming" },
+    { id: "nutri-11", date: "2026-10-30", title: "Vitamin A", category: "vitamin-a", status: "Upcoming" }
   ];
 
   const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -76,6 +76,15 @@ document.addEventListener("DOMContentLoaded", () => {
     "vitamin-a": "Vitamin A",
     "home-visit": "Home Visit",
     report: "Report"
+  };
+  const categoryIcons: Record<InterventionCategory, string> = {
+    appointment: "mdi:calendar-check",
+    feeding: "mdi:food-apple",
+    "follow-up": "mdi:account-clock",
+    deworming: "mdi:bug",
+    "vitamin-a": "mdi:pill",
+    "home-visit": "mdi:home-heart",
+    report: "mdi:file-document"
   };
   const weekdayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
@@ -99,7 +108,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const icon = document.createElement("span");
       icon.className = `day-event-icon ${calendarEvent.category}`;
       icon.setAttribute("aria-hidden", "true");
-      icon.innerHTML = '<iconify-icon icon="mdi:calendar-check" width="22" height="22"></iconify-icon>';
+      icon.innerHTML = `<iconify-icon icon="${categoryIcons[calendarEvent.category]}" width="22" height="22"></iconify-icon>`;
 
       const details = document.createElement("div");
       details.className = "day-event-details";
@@ -112,7 +121,10 @@ document.addEventListener("DOMContentLoaded", () => {
       title.className = "day-event-title";
       title.textContent = calendarEvent.title;
 
-      details.append(type, title);
+      const status = document.createElement("span");
+      status.className = `day-event-status event-status ${calendarEvent.status.toLowerCase().replace(" ", "-")}`;
+      status.textContent = calendarEvent.status;
+      details.append(title, type, status);
       if (calendarEvent.description) {
         const description = document.createElement("span");
         description.className = "day-event-description";
@@ -120,11 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
         details.appendChild(description);
       }
 
-      const status = document.createElement("span");
-      status.className = `event-status ${calendarEvent.status.toLowerCase().replace(" ", "-")}`;
-      status.textContent = calendarEvent.status;
-
-      card.append(icon, details, status);
+      card.append(icon, details);
       if (calendarEvent.time) {
         const time = document.createElement("span");
         time.className = "day-event-time";
@@ -134,17 +142,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const actions = document.createElement("div");
       actions.className = "day-event-actions";
-      const editButton = document.createElement("button");
-      editButton.type = "button";
-      editButton.dataset.action = "edit";
-      editButton.dataset.eventId = calendarEvent.id;
-      editButton.textContent = "Edit";
       const deleteButton = document.createElement("button");
       deleteButton.type = "button";
       deleteButton.dataset.action = "delete";
       deleteButton.dataset.eventId = calendarEvent.id;
       deleteButton.textContent = "Delete";
-      actions.append(editButton, deleteButton);
+      const editButton = document.createElement("button");
+      editButton.type = "button";
+      editButton.dataset.action = "edit";
+      editButton.dataset.eventId = calendarEvent.id;
+      editButton.textContent = "Edit";
+      actions.append(deleteButton, editButton);
       card.appendChild(actions);
 
       eventDayList.appendChild(card);
@@ -192,8 +200,13 @@ document.addEventListener("DOMContentLoaded", () => {
         .forEach(calendarEvent => {
           const pill = document.createElement("span");
           pill.className = `event-pill ${calendarEvent.category}`;
-          pill.textContent = calendarEvent.title;
           pill.title = calendarEvent.title;
+          const icon = document.createElement("iconify-icon");
+          icon.setAttribute("icon", categoryIcons[calendarEvent.category]);
+          icon.setAttribute("aria-hidden", "true");
+          const title = document.createElement("span");
+          title.textContent = calendarEvent.title;
+          pill.append(icon, title);
           stack.appendChild(pill);
         });
 
@@ -207,7 +220,7 @@ document.addEventListener("DOMContentLoaded", () => {
     form.reset();
     eventModalTitle.textContent = "ADD EVENT";
     if (eventModalDescription) eventModalDescription.textContent = "Add an event";
-    eventSubmitButton.textContent = "Add Event";
+    eventSubmitButton.textContent = "Save Event";
     eventDate.value = dateKey || toDateKey(viewDate.getFullYear(), viewDate.getMonth(), 1);
     modal.classList.add("open");
   }
@@ -290,6 +303,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const category = eventCategory.value as InterventionCategory;
     const isEditing = Boolean(editingEventId);
     const existingEvent = events.find(calendarEvent => calendarEvent.id === editingEventId);
+
     const updatedEvent: CalendarEvent = {
       id: existingEvent?.id || `nutri-${Date.now()}-${++eventSequence}`,
       date: eventDate.value,
@@ -297,7 +311,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category,
       time: eventTime.value || undefined,
       description: eventNotes.value.trim() || undefined,
-      status: existingEvent?.status || "Scheduled"
+      status: existingEvent?.status || "Upcoming"
     };
 
     if (editingEventId) {

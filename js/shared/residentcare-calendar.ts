@@ -1,11 +1,13 @@
 import { showRecordNotice } from "./record-save-notice";
 
 type ResidentCareEventCategory = "consultation" | "follow-up" | "vaccination" | "community";
+type ResidentCareEventStatus = "upcoming" | "in-progress" | "completed";
 
 interface ResidentCareEvent {
   id: string;
   title: string;
   category: ResidentCareEventCategory;
+  status: ResidentCareEventStatus;
   date: string;
   time?: string;
   resident?: string;
@@ -17,6 +19,19 @@ const categoryLabels: Record<ResidentCareEventCategory, string> = {
   "follow-up": "Follow-up",
   vaccination: "Vaccination",
   community: "Community Event"
+};
+
+const statusLabels: Record<ResidentCareEventStatus, string> = {
+  upcoming: "Upcoming",
+  "in-progress": "In Progress",
+  completed: "Completed"
+};
+
+const categoryIcons: Record<ResidentCareEventCategory, string> = {
+  consultation: "mdi:account-heart",
+  "follow-up": "mdi:account-clock",
+  vaccination: "mdi:needle",
+  community: "mdi:account-group"
 };
 
 const categoryValues = new Set<string>(Object.keys(categoryLabels));
@@ -39,6 +54,10 @@ function dateKey(date: Date): string {
 function parseDateKey(value: string): Date {
   const [year, month, day] = value.split("-").map(Number);
   return new Date(year, month - 1, day);
+}
+
+function canManageEvent(calendarEvent: ResidentCareEvent): boolean {
+  return calendarEvent.category === "community";
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -66,18 +85,19 @@ document.addEventListener("DOMContentLoaded", () => {
   let editingEventId: string | null = null;
   let nextEventId = 1;
   let events: ResidentCareEvent[] = [
-    { id: "resident-1", title: "General Health Consultation", category: "consultation", date: "2026-10-02", time: "09:00", resident: "Maria Santos" },
-    { id: "resident-2", title: "Resident Follow-up", category: "follow-up", date: "2026-10-06", time: "10:30", resident: "Juan Dela Cruz" },
-    { id: "resident-3", title: "Community Vaccination", category: "vaccination", date: "2026-10-13", time: "08:00" },
-    { id: "resident-4", title: "Barangay Health Outreach", category: "community", date: "2026-10-17", time: "13:00" },
-    { id: "resident-5", title: "Blood Pressure Check", category: "consultation", date: "2026-10-21", time: "09:30", resident: "Ana Reyes" },
-    { id: "resident-6", title: "Nutrition and Wellness Session", category: "community", date: "2026-10-28", time: "14:00" }
+    { id: "resident-1", title: "General Health Consultation", category: "consultation", status: "upcoming", date: "2026-10-02", time: "09:00", resident: "Maria Santos" },
+    { id: "resident-2", title: "Resident Follow-up", category: "follow-up", status: "upcoming", date: "2026-10-06", time: "10:30", resident: "Juan Dela Cruz" },
+    { id: "resident-3", title: "Community Vaccination", category: "vaccination", status: "upcoming", date: "2026-10-13", time: "08:00" },
+    { id: "resident-4", title: "Barangay Health Outreach", category: "community", status: "upcoming", date: "2026-10-17", time: "13:00" },
+    { id: "resident-5", title: "Blood Pressure Check", category: "consultation", status: "upcoming", date: "2026-10-21", time: "09:30", resident: "Ana Reyes" },
+    { id: "resident-6", title: "Nutrition and Wellness Session", category: "community", status: "upcoming", date: "2026-10-28", time: "14:00" }
   ];
 
   function matchesSearch(calendarEvent: ResidentCareEvent, query: string): boolean {
     const searchable = [
       calendarEvent.title,
       categoryLabels[calendarEvent.category],
+      statusLabels[calendarEvent.status],
       calendarEvent.resident || ""
     ].join(" ").toLowerCase();
     return searchable.includes(query);
@@ -113,7 +133,12 @@ document.addEventListener("DOMContentLoaded", () => {
         const pill = document.createElement("span");
         pill.className = `event-pill ${calendarEvent.category}`;
         pill.title = `${categoryLabels[calendarEvent.category]}: ${calendarEvent.title}`;
-        pill.textContent = calendarEvent.title;
+        const icon = document.createElement("iconify-icon");
+        icon.setAttribute("icon", categoryIcons[calendarEvent.category]);
+        icon.setAttribute("aria-hidden", "true");
+        const title = document.createElement("span");
+        title.textContent = calendarEvent.title;
+        pill.append(icon, title);
         stack.appendChild(pill);
       });
       if (dayEvents.length > 2) {
@@ -137,7 +162,9 @@ document.addEventListener("DOMContentLoaded", () => {
     selectedDateKey = key;
     const date = parseDateKey(key);
     dayModalTitle.textContent = new Intl.DateTimeFormat("en", { day: "numeric" }).format(date);
-    dayModalLabel.textContent = new Intl.DateTimeFormat("en", { weekday: "long", month: "long", year: "numeric" }).format(date);
+    const monthYear = new Intl.DateTimeFormat("en", { month: "long", year: "numeric" }).format(date).toUpperCase();
+    const weekday = new Intl.DateTimeFormat("en", { weekday: "long" }).format(date).toUpperCase();
+    dayModalLabel.textContent = `${monthYear} • ${weekday}`;
     dayEventList.replaceChildren();
 
     const dayEvents = events.filter(calendarEvent => calendarEvent.date === key);
@@ -151,38 +178,66 @@ document.addEventListener("DOMContentLoaded", () => {
     dayEvents.forEach(calendarEvent => {
       const card = document.createElement("article");
       card.className = `day-event-card ${calendarEvent.category}`;
+      const icon = document.createElement("span");
+      icon.className = `day-event-icon ${calendarEvent.category}`;
+      icon.setAttribute("aria-hidden", "true");
+      icon.innerHTML = `<iconify-icon icon="${categoryIcons[calendarEvent.category]}" width="22" height="22"></iconify-icon>`;
+
+      const details = document.createElement("div");
+      details.className = "day-event-details";
       const title = document.createElement("h3");
       title.className = "day-event-title";
       title.textContent = calendarEvent.title;
+
+      const category = document.createElement("p");
+      category.className = "day-event-type";
+      category.textContent = categoryLabels[calendarEvent.category];
+
+      const status = document.createElement("span");
+      status.className = `day-event-status ${calendarEvent.status}`;
+      status.textContent = statusLabels[calendarEvent.status];
+      details.append(title, category, status);
+
+      const supportingDetails = [
+        calendarEvent.resident ? `Resident: ${calendarEvent.resident}` : "",
+        calendarEvent.notes || ""
+      ].filter(Boolean);
+      if (supportingDetails.length) {
+        const description = document.createElement("p");
+        description.className = "day-event-description";
+        description.textContent = supportingDetails.join(" · ");
+        details.appendChild(description);
+      }
+
+      const time = calendarEvent.time ? document.createElement("span") : null;
+      if (time) {
+        time.className = "day-event-time";
+        time.textContent = new Intl.DateTimeFormat("en", { hour: "numeric", minute: "2-digit" }).format(new Date(`2000-01-01T${calendarEvent.time}`));
+      }
+
       const actions = document.createElement("div");
       actions.className = "day-event-actions";
-      const editButton = document.createElement("button");
-      editButton.type = "button";
-      editButton.dataset.action = "edit";
-      editButton.dataset.eventId = calendarEvent.id;
-      editButton.textContent = "Edit";
       const deleteButton = document.createElement("button");
       deleteButton.type = "button";
       deleteButton.dataset.action = "delete";
       deleteButton.dataset.eventId = calendarEvent.id;
       deleteButton.textContent = "Delete";
-      actions.append(editButton, deleteButton);
-
-      const meta = document.createElement("p");
-      meta.className = "day-event-meta";
-      meta.textContent = [
-        categoryLabels[calendarEvent.category],
-        calendarEvent.time ? new Intl.DateTimeFormat("en", { hour: "numeric", minute: "2-digit" }).format(new Date(`2000-01-01T${calendarEvent.time}`)) : "",
-        calendarEvent.resident ? `Resident: ${calendarEvent.resident}` : ""
-      ].filter(Boolean).join(" · ");
-      card.append(title, actions, meta);
-
-      if (calendarEvent.notes) {
-        const notes = document.createElement("p");
-        notes.className = "day-event-notes";
-        notes.textContent = calendarEvent.notes;
-        card.appendChild(notes);
+      const editButton = document.createElement("button");
+      editButton.type = "button";
+      editButton.dataset.action = "edit";
+      editButton.dataset.eventId = calendarEvent.id;
+      editButton.textContent = "Edit";
+      editButton.disabled = !canManageEvent(calendarEvent);
+      deleteButton.disabled = !canManageEvent(calendarEvent);
+      if (!canManageEvent(calendarEvent)) {
+        editButton.title = "Only Community Event entries can be edited.";
+        deleteButton.title = "Only Community Event entries can be deleted.";
       }
+      actions.append(deleteButton, editButton);
+
+      card.append(icon, details);
+      if (time) card.appendChild(time);
+      card.appendChild(actions);
       dayEventList.appendChild(card);
     });
 
@@ -270,6 +325,7 @@ document.addEventListener("DOMContentLoaded", () => {
       id: previousEvent?.id || `resident-event-${Date.now()}-${nextEventId++}`,
       title: eventTitle.value.trim(),
       category: category as ResidentCareEventCategory,
+      status: previousEvent?.status || "upcoming",
       date: eventDate.value,
       time: eventTime.value || undefined,
       resident: eventResident.value.trim() || undefined,
@@ -296,6 +352,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!actionButton || !eventId) return;
     const calendarEvent = events.find(item => item.id === eventId);
     if (!calendarEvent) return;
+    if (!canManageEvent(calendarEvent)) return;
 
     if (actionButton.dataset.action === "edit") {
       openEditForm(calendarEvent);

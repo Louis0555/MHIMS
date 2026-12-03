@@ -15,7 +15,7 @@
 <script type="module" src="../../../js/clinical/nutritrack/calendarview.ts?mhims-page=clinical-nutritrack-calendarview" defer></script>
   <script type="module" src="../../../js/logout.ts" data-mhims-global defer></script>
 </head>
-<body>
+<body class="calendar-view-page">
   <div class="dashboard-layout">
     <aside class="sidebar">
       <div class="sidebar-top">
@@ -176,7 +176,10 @@
           <textarea id="eventNotes" placeholder="Additional Remarks"></textarea>
         </label>
       </form>
-      <div class="modal-footer"><button type="submit" form="eventForm" class="btn-close-event" id="eventSubmitBtn">Add Event</button></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel-event" data-close-modal>Cancel</button>
+        <button type="submit" form="eventForm" class="btn-save-event" id="eventSubmitBtn">Save Event</button>
+      </div>
     </div>
   </div>
   <div class="empty-day-backdrop" id="emptyDayModal" role="dialog" aria-modal="true" aria-labelledby="emptyDayNumber" aria-describedby="emptyDayMessage">

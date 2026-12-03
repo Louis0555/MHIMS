@@ -9,7 +9,7 @@ type TBCareEventType =
   | "tb-event"
   | "regional-seminar";
 
-type TBCareEventStatus = "On-going" | "Scheduled" | "Completed";
+type TBCareEventStatus = "Upcoming" | "In Progress" | "Completed";
 
 interface TBCareCalendarEvent {
   id: string;
@@ -22,7 +22,7 @@ interface TBCareCalendarEvent {
   patient?: string;
   time?: string;
   notes?: string;
-  status?: TBCareEventStatus;
+  status: TBCareEventStatus;
 }
 
 export function initializeTBCareCalendar(): void {
@@ -91,12 +91,12 @@ export function initializeTBCareCalendar(): void {
       detailTitle: "Sputum Test",
       patient: "Mamila Mama",
       time: "2:30 PM",
-      status: "On-going"
+      status: "In Progress"
     },
-    { id: "tb-2", date: "2026-10-06", type: "contact-tracing", title: "Contact Tracing" },
-    { id: "tb-3", date: "2026-10-06", type: "lab-exam", title: "Lab Test - Sputum" },
-    { id: "tb-4", date: "2026-10-17", type: "lab-exam", title: "Lab Test - Sputum" },
-    { id: "tb-5", date: "2026-10-17", type: "consultation", title: "Follow-up Cons." },
+    { id: "tb-2", date: "2026-10-06", type: "contact-tracing", title: "Contact Tracing", status: "Upcoming" },
+    { id: "tb-3", date: "2026-10-06", type: "lab-exam", title: "Lab Test - Sputum", status: "Upcoming" },
+    { id: "tb-4", date: "2026-10-17", type: "lab-exam", title: "Lab Test - Sputum", status: "Upcoming" },
+    { id: "tb-5", date: "2026-10-17", type: "consultation", title: "Follow-up Cons.", status: "Upcoming" },
     {
       id: "tb-6",
       date: "2026-10-24",
@@ -106,11 +106,11 @@ export function initializeTBCareCalendar(): void {
       detailType: "Regional Seminar",
       time: "9:00 - 10:00",
       notes: "miss ko na si babyh",
-      status: "Scheduled"
+      status: "Upcoming"
     },
-    { id: "tb-7", date: "2026-10-26", type: "lab-exam", title: "Lab Test - Sputum" },
-    { id: "tb-8", date: "2026-10-30", type: "fhsis-report", title: "Report - Week 4" },
-    { id: "tb-9", date: "2026-10-30", type: "drug-refill", title: "Drug Refill" }
+    { id: "tb-7", date: "2026-10-26", type: "lab-exam", title: "Lab Test - Sputum", status: "Upcoming" },
+    { id: "tb-8", date: "2026-10-30", type: "fhsis-report", title: "Report - Week 4", status: "Upcoming" },
+    { id: "tb-9", date: "2026-10-30", type: "drug-refill", title: "Drug Refill", status: "Upcoming" }
   ];
 
   function toDateKey(date: Date): string {
@@ -134,6 +134,10 @@ export function initializeTBCareCalendar(): void {
     labelElement.textContent = `${monthNames[date.getMonth()]} ${date.getFullYear()} • ${weekdayFor(date)}`.toUpperCase();
   }
 
+  function canManageEvent(calendarEvent: TBCareCalendarEvent): boolean {
+    return calendarEvent.type === "tb-event";
+  }
+
   function renderEventDay(date: Date, dayEvents: TBCareCalendarEvent[]): void {
     setDayHeading(date, eventDayNumber, eventDayLabel);
     eventDayList.replaceChildren();
@@ -149,13 +153,16 @@ export function initializeTBCareCalendar(): void {
 
       const details = document.createElement("span");
       details.className = "day-event-details";
-      const type = document.createElement("span");
-      type.className = "day-event-type";
-      type.textContent = calendarEvent.detailType || eventTypeLabels[calendarEvent.type];
       const title = document.createElement("strong");
       title.className = "day-event-title";
       title.textContent = calendarEvent.detailTitle || calendarEvent.title;
-      details.append(type, title);
+      const type = document.createElement("span");
+      type.className = "day-event-type";
+      type.textContent = calendarEvent.detailType || eventTypeLabels[calendarEvent.type];
+      const status = document.createElement("span");
+      status.className = `day-event-status ${calendarEvent.status.toLowerCase().replace(" ", "-")}`;
+      status.textContent = calendarEvent.status;
+      details.append(title, type, status);
 
       if (calendarEvent.patient) {
         const patient = document.createElement("span");
@@ -164,11 +171,11 @@ export function initializeTBCareCalendar(): void {
         details.appendChild(patient);
       }
 
-      if (calendarEvent.status) {
-        const status = document.createElement("span");
-        status.className = "day-event-status";
-        status.textContent = calendarEvent.status;
-        details.appendChild(status);
+      if (calendarEvent.notes) {
+        const notes = document.createElement("span");
+        notes.className = "day-event-description";
+        notes.textContent = calendarEvent.notes;
+        details.appendChild(notes);
       }
 
       card.append(icon, details);
@@ -181,19 +188,25 @@ export function initializeTBCareCalendar(): void {
 
       const actions = document.createElement("div");
       actions.className = "day-event-actions";
-      const editButton = document.createElement("button");
-      editButton.type = "button";
-      editButton.dataset.action = "edit";
-      editButton.dataset.eventId = calendarEvent.id;
-      editButton.setAttribute("aria-label", `Edit event ${calendarEvent.title}`);
-      editButton.textContent = "Edit";
       const deleteButton = document.createElement("button");
       deleteButton.type = "button";
       deleteButton.dataset.action = "delete";
       deleteButton.dataset.eventId = calendarEvent.id;
       deleteButton.setAttribute("aria-label", `Delete event ${calendarEvent.title}`);
       deleteButton.textContent = "Delete";
-      actions.append(editButton, deleteButton);
+      const editButton = document.createElement("button");
+      editButton.type = "button";
+      editButton.dataset.action = "edit";
+      editButton.dataset.eventId = calendarEvent.id;
+      editButton.setAttribute("aria-label", `Edit event ${calendarEvent.title}`);
+      editButton.textContent = "Edit";
+      editButton.disabled = !canManageEvent(calendarEvent);
+      deleteButton.disabled = !canManageEvent(calendarEvent);
+      if (!canManageEvent(calendarEvent)) {
+        editButton.title = "Only TB Event entries can be edited.";
+        deleteButton.title = "Only TB Event entries can be deleted.";
+      }
+      actions.append(deleteButton, editButton);
       card.appendChild(actions);
 
       eventDayList.appendChild(card);
@@ -269,9 +282,9 @@ export function initializeTBCareCalendar(): void {
     eventForm.reset();
     eventModalTitle.textContent = "ADD EVENT";
     eventModalDescription.textContent = "Add an event";
-    eventSubmitButton.type = "button";
-    eventSubmitButton.removeAttribute("form");
-    eventSubmitButton.textContent = "Close";
+    eventSubmitButton.type = "submit";
+    eventSubmitButton.setAttribute("form", "eventForm");
+    eventSubmitButton.textContent = "Save Event";
     eventDate.value = dateKey || "";
     eventModal.classList.add("open");
   }
@@ -334,10 +347,6 @@ export function initializeTBCareCalendar(): void {
     openSelectedDay(cell);
   });
   getElement<HTMLButtonElement>("openEventModal").addEventListener("click", () => openAddModal());
-  eventSubmitButton.addEventListener("click", () => {
-    if (!editingEventId) eventModal.classList.remove("open");
-  });
-
   document.querySelectorAll<HTMLElement>("[data-close-event]").forEach(button => {
     button.addEventListener("click", () => eventModal.classList.remove("open"));
   });
@@ -362,6 +371,7 @@ export function initializeTBCareCalendar(): void {
     const title = eventTitle.value.trim();
     const isEditing = Boolean(editingEventId);
     const previousEvent = events.find(calendarEvent => calendarEvent.id === editingEventId);
+
     const updatedEvent: TBCareCalendarEvent = {
       ...previousEvent,
       id: previousEvent?.id || `tb-${Date.now()}-${++eventSequence}`,
@@ -373,7 +383,7 @@ export function initializeTBCareCalendar(): void {
       time: eventTime.value || undefined,
       notes: eventNotes.value.trim() || undefined,
       editTitle: undefined,
-      status: previousEvent?.status || "Scheduled"
+      status: previousEvent?.status || "Upcoming"
     };
 
     if (editingEventId) {
@@ -396,6 +406,7 @@ export function initializeTBCareCalendar(): void {
     if (!eventId) return;
     const calendarEvent = events.find(item => item.id === eventId);
     if (!calendarEvent) return;
+    if (!canManageEvent(calendarEvent)) return;
     if (action === "edit") {
       openEditModal(calendarEvent);
       return;

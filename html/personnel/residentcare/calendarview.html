@@ -16,7 +16,7 @@
 <script type="module" src="../../../js/shared/residentcare-calendar.ts?mhims-page=personnel-residentcare-calendarview" defer></script>
   <script type="module" src="../../../js/logout.ts" data-mhims-global defer></script>
 </head>
-<body>
+<body class="calendar-view-page residentcare-calendar-view-page">
   <div class="dashboard-layout">
     <aside class="sidebar">
       <div class="sidebar-top">
@@ -146,10 +146,10 @@
           <label for="eventDate">Date<input type="date" id="eventDate" required></label>
           <label for="eventTime">Time<input type="time" id="eventTime"></label>
         </div>
-        <label for="eventResident">Resident Name (optional)
+        <label for="eventResident">Resident Name
           <input type="text" id="eventResident" maxlength="80" placeholder="Enter resident name">
         </label>
-        <label for="eventNotes">Notes (optional)
+        <label for="eventNotes">Notes
           <textarea id="eventNotes" rows="3" maxlength="300" placeholder="Add event details"></textarea>
         </label>
         <div class="modal-footer">

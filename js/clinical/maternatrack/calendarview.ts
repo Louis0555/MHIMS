@@ -1,10 +1,12 @@
 document.addEventListener("DOMContentLoaded", () => {
   type MaternaEventCategory = "appointment" | "vaccine" | "lab" | "event";
+  type MaternaEventStatus = "upcoming" | "in-progress" | "completed";
   type MaternaCalendarEvent = {
     id: string;
     date: string;
     title: string;
     category: MaternaEventCategory;
+    status: MaternaEventStatus;
     time?: string;
     midwife?: string;
     description?: string;
@@ -37,17 +39,17 @@ document.addEventListener("DOMContentLoaded", () => {
   let editingEventId: string | null = null;
   let eventSequence = 0;
   let events: MaternaCalendarEvent[] = [
-    { id: "materna-1", date: "2026-10-02", title: "Report - Week 1", category: "appointment" },
-    { id: "materna-2", date: "2026-10-06", title: "Midwife Event", category: "event" },
-    { id: "materna-3", date: "2026-10-06", title: "Vaccine Shot", category: "vaccine" },
-    { id: "materna-4", date: "2026-10-12", title: "Midwife Event", category: "event" },
-    { id: "materna-5", date: "2026-10-12", title: "Vaccine Shot", category: "vaccine" },
-    { id: "materna-6", date: "2026-10-13", title: "Lab Screening", category: "lab" },
-    { id: "materna-7", date: "2026-10-17", title: "Lab Screening", category: "lab" },
-    { id: "materna-8", date: "2026-10-24", title: "Midwife Meeting", category: "event", time: "1:30 PM", midwife: "Jennie Kim" },
-    { id: "materna-9", date: "2026-10-25", title: "Vaccine Shot", category: "vaccine" },
-    { id: "materna-10", date: "2026-10-30", title: "Report - Week 4", category: "appointment" },
-    { id: "materna-11", date: "2026-10-30", title: "Vaccine Shot", category: "vaccine" }
+    { id: "materna-1", date: "2026-10-02", title: "Report - Week 1", category: "appointment", status: "upcoming" },
+    { id: "materna-2", date: "2026-10-06", title: "Midwife Event", category: "event", status: "upcoming" },
+    { id: "materna-3", date: "2026-10-06", title: "Vaccine Shot", category: "vaccine", status: "upcoming" },
+    { id: "materna-4", date: "2026-10-12", title: "Midwife Event", category: "event", status: "upcoming" },
+    { id: "materna-5", date: "2026-10-12", title: "Vaccine Shot", category: "vaccine", status: "upcoming" },
+    { id: "materna-6", date: "2026-10-13", title: "Lab Screening", category: "lab", status: "upcoming" },
+    { id: "materna-7", date: "2026-10-17", title: "Lab Screening", category: "lab", status: "upcoming" },
+    { id: "materna-8", date: "2026-10-24", title: "Midwife Meeting", category: "event", status: "upcoming", time: "1:30 PM", midwife: "Jennie Kim" },
+    { id: "materna-9", date: "2026-10-25", title: "Vaccine Shot", category: "vaccine", status: "upcoming" },
+    { id: "materna-10", date: "2026-10-30", title: "Report - Week 4", category: "appointment", status: "upcoming" },
+    { id: "materna-11", date: "2026-10-30", title: "Vaccine Shot", category: "vaccine", status: "upcoming" }
   ];
 
   const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -56,6 +58,11 @@ document.addEventListener("DOMContentLoaded", () => {
     vaccine: "Vaccination",
     lab: "Screening",
     event: "Meeting"
+  };
+  const statusLabels: Record<MaternaEventStatus, string> = {
+    upcoming: "Upcoming",
+    "in-progress": "In Progress",
+    completed: "Completed"
   };
   const categoryIcons: Record<MaternaEventCategory, string> = {
     appointment: "mdi:calendar-check",
@@ -72,6 +79,10 @@ document.addEventListener("DOMContentLoaded", () => {
   function setDayHeading(date: Date, numberElement: HTMLElement, labelElement: HTMLElement): void {
     numberElement.textContent = String(date.getDate());
     labelElement.textContent = `${monthNames[date.getMonth()]} ${date.getFullYear()} • ${weekdayNames[date.getDay()]}`.toUpperCase();
+  }
+
+  function canManageEvent(event: MaternaCalendarEvent): boolean {
+    return event.category === "event";
   }
 
   function renderEventDay(date: Date, dayEvents: MaternaCalendarEvent[]): void {
@@ -98,7 +109,11 @@ document.addEventListener("DOMContentLoaded", () => {
       title.className = "day-event-title";
       title.textContent = event.title;
 
-      details.append(type, title);
+      details.append(title, type);
+      const status = document.createElement("span");
+      status.className = `day-event-status ${event.status}`;
+      status.textContent = statusLabels[event.status];
+      details.appendChild(status);
       if (event.midwife) {
         const midwife = document.createElement("span");
         midwife.className = "day-event-description";
@@ -134,6 +149,12 @@ document.addEventListener("DOMContentLoaded", () => {
       editButton.dataset.eventId = event.id;
       editButton.setAttribute("aria-label", `Edit ${event.title}`);
       editButton.textContent = "Edit";
+      editButton.disabled = !canManageEvent(event);
+      deleteButton.disabled = !canManageEvent(event);
+      if (!canManageEvent(event)) {
+        editButton.title = "Only Event entries can be edited.";
+        deleteButton.title = "Only Event entries can be deleted.";
+      }
       actions.append(deleteButton, editButton);
       card.appendChild(actions);
 
@@ -288,6 +309,7 @@ document.addEventListener("DOMContentLoaded", () => {
       date: eventDate.value,
       title: eventTitle.value.trim(),
       category: eventCategory.value as MaternaEventCategory,
+      status: existingEvent?.status || "upcoming",
       time: eventTime.value && eventTime.value !== "00:00 - 00:00" ? eventTime.value : undefined,
       midwife: eventMidwife.value.trim() || undefined,
       description: eventNotes.value.trim() || undefined
@@ -314,6 +336,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const selectedEvent = events.find(calendarEvent => calendarEvent.id === eventId);
     if (!selectedEvent) return;
+    if (!canManageEvent(selectedEvent)) return;
 
     if (actionButton.dataset.action === "edit") {
       openEditModal(selectedEvent);

@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   const periodLabels: Record<TBCarePeriod, string[]> = {
     daily: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
-    monthly: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    monthly: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     quarterly: ["Q1", "Q2", "Q3", "Q4"],
     yearly: ["2022", "2023", "2024", "2025", "2026"],
   };

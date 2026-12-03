@@ -1,0 +1,39 @@
+body.calendar-view-page .event-pill,
+body.calendar-view-page .event-pill * {
+  color: #fff;
+}
+
+body.calendar-view-page .event-pill.consultation,
+body.calendar-view-page .legend-dot.consultation,
+body.calendar-view-page .event-pill.lab,
+body.calendar-view-page .legend-dot.lab,
+body.calendar-view-page .event-pill.vitamin-a,
+body.calendar-view-page .legend-dot.vitamin-a {
+  background-color: #8f6800;
+}
+
+body.calendar-view-page .event-pill.vaccine,
+body.calendar-view-page .legend-dot.vaccine,
+body.calendar-view-page .event-pill.vaccination,
+body.calendar-view-page .legend-dot.vaccination,
+body.calendar-view-page .event-pill.feeding,
+body.calendar-view-page .legend-dot.feeding,
+body.calendar-view-page .event-pill.lab-exam,
+body.calendar-view-page .legend-dot.lab-exam {
+  background-color: #187546;
+}
+
+body.calendar-view-page .event-pill.event,
+body.calendar-view-page .legend-dot.event,
+body.calendar-view-page .event-pill.home-visit,
+body.calendar-view-page .legend-dot.home-visit,
+body.calendar-view-page .event-pill.tb-event,
+body.calendar-view-page .event-pill.regional-seminar,
+body.calendar-view-page .legend-dot.tb-event {
+  background-color: #087b73;
+}
+
+body.calendar-view-page .event-pill.deworming,
+body.calendar-view-page .legend-dot.deworming {
+  background-color: #a64f20;
+}

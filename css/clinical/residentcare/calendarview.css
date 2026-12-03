@@ -264,7 +264,7 @@
 
 .event-pill.follow-up,
 .legend-dot.follow-up {
-  background: #347dbb;
+  background: #3074b0;
 }
 
 .event-pill.vaccination,
@@ -502,6 +502,22 @@
 
 .day-event-card.community {
   border-left-color: #7950c9;
+}
+
+.day-event-icon {
+  background: #e1a924;
+}
+
+.day-event-icon.follow-up {
+  background: #3074b0;
+}
+
+.day-event-icon.vaccination {
+  background: #20a96b;
+}
+
+.day-event-icon.community {
+  background: #7950c9;
 }
 
 .day-event-title {

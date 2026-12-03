@@ -1,0 +1,15 @@
+@import "../../shared/sidebar.css";
+@import "../../shared/page-header.css";
+@import "../../shared/desktop-responsive.css";
+@import "../../shared/logout-dialog.css";
+@import "../../shared/contrast-overrides.css";
+
+.sidebar .nav-item-btn,
+.sidebar .nav-dropdown-toggle {
+  background-color: #5c769c;
+}
+
+.sidebar .nav-item-btn:hover:not(.active),
+.sidebar .nav-dropdown-toggle:hover:not(.active) {
+  background-color: #587296;
+}

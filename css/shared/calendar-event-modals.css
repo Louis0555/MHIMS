@@ -1,0 +1,1007 @@
+﻿body.calendar-view-page .modal-backdrop,
+body.calendar-view-page .day-backdrop,
+body.calendar-view-page .empty-day-backdrop,
+body.calendar-view-page .event-day-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(36, 47, 69, .48);
+}
+
+body.calendar-view-page .modal-backdrop.open,
+body.calendar-view-page .day-backdrop.open,
+body.calendar-view-page .empty-day-backdrop.open,
+body.calendar-view-page .event-day-backdrop.open {
+  display: flex;
+}
+
+body.calendar-view-page .event-modal,
+body.calendar-view-page .day-modal,
+body.calendar-view-page .empty-day-modal,
+body.calendar-view-page .event-day-modal {
+  width: 440px;
+  max-width: 100%;
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 14px 40px rgba(16, 29, 86, .25);
+}
+
+body.calendar-view-page .modal-header,
+body.calendar-view-page .day-modal-header,
+body.calendar-view-page .empty-day-header,
+body.calendar-view-page .event-day-header {
+  display: flex;
+  min-height: 62px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px;
+  background: #101d56;
+  color: #fff;
+}
+
+body.calendar-view-page .day-modal-header,
+body.calendar-view-page .empty-day-header,
+body.calendar-view-page .event-day-header {
+  min-height: 72px;
+}
+
+body.calendar-view-page .modal-header h2,
+body.calendar-view-page .day-modal-header h2,
+body.calendar-view-page .empty-day-header h2,
+body.calendar-view-page .event-day-header h2 {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+body.calendar-view-page .modal-header p,
+body.calendar-view-page .day-modal-header p,
+body.calendar-view-page .empty-day-header p,
+body.calendar-view-page .event-day-header p {
+  margin-top: 3px;
+  font-size: 11px;
+}
+
+body.calendar-view-page .day-modal-header h2,
+body.calendar-view-page .empty-day-header h2,
+body.calendar-view-page .event-day-header h2 {
+  font-size: 24px;
+}
+
+body.calendar-view-page .day-modal-header p,
+body.calendar-view-page .empty-day-header p,
+body.calendar-view-page .event-day-header p {
+  text-transform: uppercase;
+}
+
+body.calendar-view-page .empty-day-date,
+body.calendar-view-page .event-day-date {
+  display: block;
+  min-width: 0;
+}
+
+body.calendar-view-page .modal-close,
+body.calendar-view-page .empty-day-close,
+body.calendar-view-page .event-day-close {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, .18);
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+body.calendar-view-page .event-form {
+  display: grid;
+  gap: 12px;
+  padding: 18px 22px 0;
+}
+
+body.calendar-view-page .event-form label {
+  display: grid;
+  gap: 5px;
+  color: #303b4e;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+body.calendar-view-page .event-form input,
+body.calendar-view-page .event-form select,
+body.calendar-view-page .event-form textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #cbd3df;
+  border-radius: 5px;
+  background: #fff;
+  color: #263248;
+  font: inherit;
+  font-size: 12px;
+}
+
+body.calendar-view-page .event-form input,
+body.calendar-view-page .event-form select {
+  height: 34px;
+  padding: 5px 9px;
+}
+
+body.calendar-view-page .event-form textarea {
+  min-height: 66px;
+  padding: 8px 9px;
+  resize: vertical;
+}
+
+body.calendar-view-page .event-form input:focus,
+body.calendar-view-page .event-form select:focus,
+body.calendar-view-page .event-form textarea:focus {
+  outline: 2px solid rgba(52, 125, 187, .25);
+  border-color: #347dbb;
+}
+
+body.calendar-view-page .event-form input::placeholder,
+body.calendar-view-page .event-form textarea::placeholder {
+  color: #999;
+  opacity: 1;
+}
+
+body.calendar-view-page .event-fields-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+body.calendar-view-page .modal-footer,
+body.calendar-view-page .day-modal-footer,
+body.calendar-view-page .empty-day-footer,
+body.calendar-view-page .event-day-footer {
+  display: flex;
+  min-height: 60px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 3px;
+  padding: 10px 22px;
+  border-top: 1px solid #e9edf2;
+}
+
+body.residentcare-calendar-view-page #eventModal .modal-footer {
+  padding-right: 10px;
+}
+
+body.calendar-view-page .btn-cancel-event,
+body.calendar-view-page .btn-close-event:not([type="submit"]),
+body.calendar-view-page .btn-close-empty-day,
+body.calendar-view-page .btn-close-event-day {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  border: 1px solid #cbd3df;
+  border-radius: 6px;
+  background: #fff;
+  color: #42506a;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+body.calendar-view-page .btn-save-event,
+body.calendar-view-page .btn-close-event[type="submit"] {
+  display: inline-flex;
+  width: 140px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: #e5a82f;
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+body.calendar-view-page .btn-cancel-event:hover,
+body.calendar-view-page .btn-close-event:not([type="submit"]):hover,
+body.calendar-view-page .btn-close-empty-day:hover,
+body.calendar-view-page .btn-close-event-day:hover {
+  background: #f4f6f8;
+}
+
+body.calendar-view-page .btn-save-event:hover,
+body.calendar-view-page .btn-close-event[type="submit"]:hover {
+  background: #d09518;
+}
+
+body.calendar-view-page .day-event-list,
+body.calendar-view-page .event-day-list {
+  display: flex;
+  min-height: 115px;
+  max-height: min(54dvh, 430px);
+  flex-direction: column;
+  gap: 9px;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+body.calendar-view-page .day-event-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+  padding: 12px;
+  border: 1px solid #d5dce6;
+  border-left: 4px solid #e1a924;
+  border-radius: 6px;
+  background: #fff;
+}
+
+body.calendar-view-page .day-event-card.follow-up {
+  border-left-color: #347dbb;
+}
+
+body.calendar-view-page .day-event-card.vaccination {
+  border-left-color: #20a96b;
+}
+
+body.calendar-view-page .day-event-card.community {
+  border-left-color: #7950c9;
+}
+
+body.calendar-view-page .day-event-title {
+  overflow: hidden;
+  color: #263248;
+  font-size: 13px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+}
+
+body.calendar-view-page .day-event-meta,
+body.calendar-view-page .day-event-notes {
+  grid-column: 1 / -1;
+  color: #657187;
+  font-size: 11px;
+}
+
+body.calendar-view-page .day-event-actions {
+  display: flex;
+  grid-column: 2;
+  grid-row: 1;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+body.calendar-view-page .day-event-actions button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+body.calendar-view-page .day-event-actions [data-action="edit"],
+body.calendar-view-page .day-event-actions span:last-child {
+  color: #23804d;
+}
+
+body.calendar-view-page .day-event-actions [data-action="delete"],
+body.calendar-view-page .day-event-actions span:first-child {
+  color: #c33b43;
+}
+
+body.calendar-view-page .empty-day-message {
+  display: grid;
+  min-height: 110px;
+  place-items: center;
+  color: #778195;
+  font-size: 12px;
+}
+
+body.calendar-view-page div.day-event-card {
+  grid-template-columns: 36px minmax(0, 1fr) auto auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+}
+
+body.residentcare-calendar-view-page article.day-event-card {
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  grid-template-rows: auto;
+  align-items: center;
+}
+
+body.residentcare-calendar-view-page article.day-event-card .day-event-icon {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+body.residentcare-calendar-view-page article.day-event-card .day-event-details {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+body.residentcare-calendar-view-page article.day-event-card .day-event-actions {
+  grid-column: 3;
+  grid-row: 1;
+  align-items: center;
+}
+
+body.residentcare-calendar-view-page article.day-event-card .day-event-title,
+body.residentcare-calendar-view-page article.day-event-card .day-event-meta,
+body.residentcare-calendar-view-page article.day-event-card .day-event-notes {
+  margin: 0;
+}
+
+body.calendar-view-page .day-event-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  grid-column: 1;
+  grid-row: 1 / 3;
+  place-items: center;
+  border-radius: 6px;
+  color: #fff;
+}
+
+body.calendar-view-page .day-event-details {
+  display: flex;
+  min-width: 0;
+  grid-column: 2;
+  grid-row: 1 / 3;
+  flex-direction: column;
+  gap: 3px;
+}
+
+body.calendar-view-page .day-event-type {
+  color: #657187;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+body.calendar-view-page .day-event-description {
+  overflow: hidden;
+  color: #657187;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.calendar-view-page .day-event-time {
+  grid-column: 3;
+  grid-row: 2;
+  color: #657187;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+body.calendar-view-page .day-event-status,
+body.calendar-view-page .event-status {
+  width: fit-content;
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+body.calendar-view-page div.day-event-card .day-event-actions {
+  grid-column: 4;
+  grid-row: 1 / 3;
+  align-items: center;
+}
+
+@media (max-width: 480px) {
+  body.calendar-view-page .event-form {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  body.calendar-view-page .event-fields-row {
+    gap: 12px;
+  }
+
+  body.calendar-view-page .day-event-list,
+  body.calendar-view-page .event-day-list {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  body.calendar-view-page div.day-event-card {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    gap: 6px 8px;
+  }
+
+  body.calendar-view-page .day-event-icon {
+    width: 32px;
+  }
+
+  body.calendar-view-page .day-event-time {
+    display: none;
+  }
+
+  body.calendar-view-page div.day-event-card .day-event-actions {
+    grid-column: 2 / 4;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 420px) {
+  body.calendar-view-page .event-fields-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.residentcare-calendar-view-page #eventModal .event-modal {
+  width: 574px;
+}
+
+body.residentcare-calendar-view-page #eventModal .modal-header {
+  min-height: 82px;
+  padding: 16px 24px;
+}
+
+body.residentcare-calendar-view-page #eventModal .modal-header h2 {
+  font-size: 22px;
+}
+
+body.residentcare-calendar-view-page #eventModal .modal-header p {
+  margin-top: 5px;
+  font-size: 14px;
+}
+
+body.residentcare-calendar-view-page #eventModal .event-form {
+  gap: 14px;
+  padding: 20px 24px 0;
+}
+
+body.residentcare-calendar-view-page #eventModal .event-form label {
+  gap: 6px;
+  font-size: 14px;
+}
+
+body.residentcare-calendar-view-page #eventModal .event-form input,
+body.residentcare-calendar-view-page #eventModal .event-form select {
+  height: 42px;
+  padding: 7px 10px;
+  font-size: 14px;
+}
+
+body.residentcare-calendar-view-page #eventModal .event-form textarea {
+  min-height: 82px;
+  padding: 9px 10px;
+  font-size: 14px;
+}
+
+body.residentcare-calendar-view-page #eventModal .event-fields-row {
+  gap: 28px;
+}
+
+body.residentcare-calendar-view-page #eventModal .modal-footer {
+  min-height: 72px;
+  margin-top: 4px;
+  padding: 14px 24px;
+}
+
+body.residentcare-calendar-view-page #eventModal .btn-cancel-event {
+  min-height: 40px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+
+body.residentcare-calendar-view-page #eventModal .btn-save-event {
+  width: 150px;
+  height: 40px;
+  font-size: 14px;
+}
+
+body.residentcare-calendar-view-page #dayModal .day-modal {
+  width: 680px;
+  max-width: calc(100vw - 24px);
+}
+
+body.residentcare-calendar-view-page #dayModal .day-modal-header {
+  min-height: 104px;
+  padding: 18px 26px;
+}
+
+body.residentcare-calendar-view-page #dayModal .day-modal-header h2 {
+  font-size: 29px;
+}
+
+body.residentcare-calendar-view-page #dayModal .day-modal-header p {
+  margin-top: 5px;
+  font-size: 12px;
+  letter-spacing: .3px;
+}
+
+body.residentcare-calendar-view-page #dayModal .day-event-list {
+  min-height: 166px;
+  padding: 30px 44px 26px 54px;
+}
+
+body.residentcare-calendar-view-page article.day-event-card {
+  grid-template-columns: 50px minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 5px 20px;
+  min-height: 98px;
+  padding: 14px 18px;
+  border: 1px solid #89a9d8;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(16, 29, 86, .12);
+}
+
+body.residentcare-calendar-view-page article.day-event-card .day-event-icon {
+  width: 50px;
+  height: 50px;
+  grid-column: 1;
+  grid-row: 1 / 3;
+}
+
+body.residentcare-calendar-view-page article.day-event-card .day-event-details {
+  grid-column: 2;
+  grid-row: 1;
+  gap: 2px;
+}
+
+body.residentcare-calendar-view-page article.day-event-card .day-event-title {
+  margin: 0;
+  color: #172449;
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+body.residentcare-calendar-view-page article.day-event-card .day-event-type {
+  color: #b07f0a;
+  font-size: 13px;
+}
+
+body.residentcare-calendar-view-page article.day-event-card .day-event-status {
+  grid-column: auto;
+  grid-row: auto;
+  justify-self: start;
+  padding: 3px 8px;
+  background: #fff3d4;
+  color: #966900;
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+body.residentcare-calendar-view-page article.day-event-card .day-event-status.in-progress {
+  background: #fff1d2;
+  color: #9a6900;
+}
+
+body.residentcare-calendar-view-page article.day-event-card .day-event-status.completed {
+  background: #dcf4e5;
+  color: #198448;
+}
+
+body.residentcare-calendar-view-page article.day-event-card .day-event-description {
+  margin: 2px 0 0;
+  font-size: 10px;
+}
+
+body.residentcare-calendar-view-page article.day-event-card .day-event-time {
+  grid-column: 3;
+  grid-row: 1;
+  color: #172449;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+body.residentcare-calendar-view-page article.day-event-card .day-event-actions {
+  grid-column: 2 / 4;
+  grid-row: 2;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+body.residentcare-calendar-view-page article.day-event-card .day-event-actions button {
+  font-size: 13px;
+}
+
+body.residentcare-calendar-view-page article.day-event-card .day-event-actions [data-action="delete"] {
+  color: #db4b4b;
+}
+
+body.residentcare-calendar-view-page article.day-event-card .day-event-actions [data-action="edit"] {
+  color: #23804d;
+}
+
+body.residentcare-calendar-view-page #dayModal .day-modal-footer {
+  min-height: 62px;
+  padding: 10px 24px;
+}
+
+body.residentcare-calendar-view-page #dayModal .day-modal-footer .btn-cancel-event {
+  min-width: 122px;
+  min-height: 40px;
+  border: 0;
+  background: #e5a82f;
+  color: #fff;
+  font-size: 14px;
+}
+
+body.residentcare-calendar-view-page #dayModal .day-modal-footer .btn-cancel-event:hover {
+  background: #d09518;
+}
+
+@media (max-width: 600px) {
+  body.residentcare-calendar-view-page #eventModal .event-modal,
+  body.residentcare-calendar-view-page #dayModal .day-modal {
+    width: calc(100vw - 24px);
+  }
+
+  body.residentcare-calendar-view-page #eventModal .event-fields-row {
+    gap: 12px;
+  }
+
+  body.residentcare-calendar-view-page #dayModal .day-modal-header {
+    min-height: 88px;
+    padding: 14px 18px;
+  }
+
+  body.residentcare-calendar-view-page #dayModal .day-event-list {
+    padding: 20px 18px;
+  }
+
+  body.residentcare-calendar-view-page article.day-event-card {
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+    gap: 5px 12px;
+  }
+
+  body.residentcare-calendar-view-page article.day-event-card .day-event-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  body.residentcare-calendar-view-page article.day-event-card .day-event-details {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  body.residentcare-calendar-view-page article.day-event-card .day-event-actions {
+    grid-column: 2 / 4;
+    grid-row: 2;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+  body.residentcare-calendar-view-page #eventModal .modal-header {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  body.residentcare-calendar-view-page #eventModal .event-form {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  body.residentcare-calendar-view-page #eventModal .modal-footer {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  body.residentcare-calendar-view-page #dayModal .day-event-list {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  body.residentcare-calendar-view-page article.day-event-card {
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    padding: 12px;
+  }
+
+  body.residentcare-calendar-view-page article.day-event-card .day-event-icon {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+body.calendar-view-page #eventModal .event-modal {
+  width: 574px;
+}
+
+body.calendar-view-page #eventModal .modal-header {
+  min-height: 82px;
+  padding: 16px 24px;
+}
+
+body.calendar-view-page #eventModal .modal-header h2 {
+  font-size: 22px;
+}
+
+body.calendar-view-page #eventModal .modal-header p {
+  margin-top: 5px;
+  font-size: 14px;
+}
+
+body.calendar-view-page #eventModal .event-form {
+  gap: 14px;
+  padding: 20px 24px 0;
+}
+
+body.calendar-view-page #eventModal .event-form label {
+  gap: 6px;
+  font-size: 14px;
+}
+
+body.calendar-view-page #eventModal .event-form input,
+body.calendar-view-page #eventModal .event-form select {
+  height: 42px;
+  padding: 7px 10px;
+  font-size: 14px;
+}
+
+body.calendar-view-page #eventModal .event-form textarea {
+  min-height: 82px;
+  padding: 9px 10px;
+  font-size: 14px;
+}
+
+body.calendar-view-page #eventModal .event-fields-row {
+  gap: 28px;
+}
+
+body.calendar-view-page #eventModal .modal-footer {
+  min-height: 72px;
+  margin-top: 4px;
+  padding: 14px 24px;
+}
+
+body.calendar-view-page #eventModal .btn-cancel-event {
+  min-height: 40px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+
+body.calendar-view-page #eventModal .btn-save-event {
+  width: 150px;
+  height: 40px;
+  font-size: 14px;
+}
+
+body.calendar-view-page #eventDayModal .event-day-modal {
+  width: 680px;
+  max-width: calc(100vw - 24px);
+}
+
+body.calendar-view-page #eventDayModal .event-day-header {
+  min-height: 104px;
+  padding: 18px 26px;
+}
+
+body.calendar-view-page #eventDayModal .event-day-header h2 {
+  font-size: 29px;
+}
+
+body.calendar-view-page #eventDayModal .event-day-header p {
+  margin-top: 5px;
+  font-size: 12px;
+  letter-spacing: .3px;
+}
+
+body.calendar-view-page #eventDayModal .event-day-list {
+  min-height: 166px;
+  padding: 30px 44px 26px 54px;
+}
+
+body.calendar-view-page .event-day-list .day-event-card {
+  display: grid;
+  grid-template-columns: 50px minmax(0, 1fr) auto auto;
+  grid-template-rows: auto;
+  align-items: center;
+  gap: 5px 20px;
+  min-height: 98px;
+  padding: 14px 18px;
+  border: 1px solid #89a9d8;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(16, 29, 86, .12);
+}
+
+body.calendar-view-page .event-day-list .day-event-icon {
+  width: 50px;
+  height: 50px;
+  grid-column: 1;
+  grid-row: 1;
+}
+
+body.calendar-view-page .event-day-list .day-event-details {
+  grid-column: 2;
+  grid-row: 1;
+  gap: 2px;
+}
+
+body.calendar-view-page .event-day-list .day-event-title {
+  color: #172449;
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+body.calendar-view-page .event-day-list .day-event-type {
+  color: #b07f0a;
+  font-size: 13px;
+}
+
+body.calendar-view-page .event-day-list .day-event-status,
+body.calendar-view-page .event-day-list .event-status {
+  width: fit-content;
+  grid-column: auto;
+  grid-row: auto;
+  justify-self: start;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #fff3d4;
+  color: #966900;
+  font-size: 10px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+body.calendar-view-page .event-day-list .day-event-status.in-progress,
+body.calendar-view-page .event-day-list .event-status.in-progress {
+  background: #fff1d2;
+  color: #9a6900;
+}
+
+body.calendar-view-page .event-day-list .day-event-status.completed,
+body.calendar-view-page .event-day-list .event-status.completed {
+  background: #dcf4e5;
+  color: #198448;
+}
+
+body.calendar-view-page .event-day-list .day-event-status.upcoming,
+body.calendar-view-page .event-day-list .event-status.upcoming {
+  background: #fff3d4;
+  color: #966900;
+}
+
+body.calendar-view-page .event-day-list .day-event-description {
+  margin: 2px 0 0;
+  font-size: 10px;
+}
+
+body.calendar-view-page .event-day-list .day-event-time {
+  grid-column: 3;
+  grid-row: 1;
+  color: #172449;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+body.calendar-view-page .event-day-list .day-event-actions {
+  grid-column: 4;
+  grid-row: 1;
+  align-items: center;
+  gap: 14px;
+}
+
+body.calendar-view-page .event-day-list .day-event-actions button {
+  font-size: 13px;
+}
+
+body.calendar-view-page .event-day-list .day-event-actions button:disabled {
+  color: #98a1b0 !important;
+  cursor: not-allowed;
+  opacity: .6;
+  text-decoration: none;
+}
+
+body.residentcare-calendar-view-page #dayModal .day-event-actions button:disabled {
+  color: #98a1b0 !important;
+  cursor: not-allowed;
+  opacity: .6;
+  text-decoration: none;
+}
+
+body.calendar-view-page #eventDayModal .event-day-footer {
+  min-height: 62px;
+  padding: 10px 24px;
+}
+
+body.calendar-view-page #eventDayModal .event-day-footer .btn-close-event-day {
+  min-width: 122px;
+  min-height: 40px;
+  border: 0;
+  background: #e5a82f;
+  color: #fff;
+  font-size: 14px;
+}
+
+body.calendar-view-page #eventDayModal .event-day-footer .btn-close-event-day:hover {
+  background: #d09518;
+}
+
+@media (max-width: 600px) {
+  body.calendar-view-page #eventModal .event-modal,
+  body.calendar-view-page #eventDayModal .event-day-modal {
+    width: calc(100vw - 24px);
+  }
+
+  body.calendar-view-page #eventModal .event-fields-row {
+    gap: 12px;
+  }
+
+  body.calendar-view-page #eventDayModal .event-day-header {
+    min-height: 88px;
+    padding: 14px 18px;
+  }
+
+  body.calendar-view-page #eventDayModal .event-day-list {
+    padding: 20px 18px;
+  }
+
+  body.calendar-view-page .event-day-list .day-event-card {
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+    gap: 5px 12px;
+  }
+
+  body.calendar-view-page .event-day-list .day-event-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  body.calendar-view-page .event-day-list .day-event-details {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  body.calendar-view-page .event-day-list .day-event-actions {
+    grid-column: 2 / 4;
+    grid-row: 2;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+  body.calendar-view-page #eventModal .modal-header {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  body.calendar-view-page #eventModal .event-form {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  body.calendar-view-page #eventModal .modal-footer {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  body.calendar-view-page #eventDayModal .event-day-list {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  body.calendar-view-page .event-day-list .day-event-card {
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    padding: 12px;
+  }
+
+  body.calendar-view-page .event-day-list .day-event-icon {
+    width: 34px;
+    height: 34px;
+  }
+}

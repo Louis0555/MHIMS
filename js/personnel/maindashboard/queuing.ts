@@ -416,7 +416,7 @@ function setupEventListeners() {
       filterMenu.classList.remove("show");
     });
 
-    filterMenu.querySelectorAll<HTMLAnchorElement>(".filter-menu-item").forEach(item => {
+    filterMenu.querySelectorAll<HTMLButtonElement>(".filter-menu-item").forEach(item => {
       item.addEventListener("click", () => {
         const val = item.dataset.category;
         if (!val) return;

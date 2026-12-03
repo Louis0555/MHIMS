@@ -44,8 +44,16 @@
 }
 
 .header-search-wrap .search-icon-btn {
-  right: 12px;
+  right: 0;
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  padding: 0;
   color: #64748b;
+}
+
+.header-search-wrap .search-input-field {
+  padding-right: 52px;
 }
 
 .header-search-wrap .search-icon-btn:hover {

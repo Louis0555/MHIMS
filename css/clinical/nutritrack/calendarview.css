@@ -238,7 +238,7 @@ button, input, select { font: inherit; }
   max-width: 100%; border-radius: 5px; color: #fff; padding: 3px 6px;
   font-size: 10px; line-height: 1; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.event-pill.appointment { background: #347dbb; }
+.event-pill.appointment { background: #3074b0; }
 .event-pill.feeding { background: #25b875; }
 .event-pill.follow-up { background: #7550b8; }
 .event-pill.deworming { background: #c76b32; }
@@ -251,7 +251,7 @@ button, input, select { font: inherit; }
 .calendar-legend { display: flex; align-items: center; justify-content: center; gap: 27px; border-top: 1px solid #edf0f4; }
 .legend-item { display: flex; align-items: center; gap: 6px; color: #293a54; font-size: 11px; font-weight: 700; }
 .legend-dot { width: 10px; height: 10px; border-radius: 2px; }
-.legend-dot.appointment { background: #347dbb; } .legend-dot.feeding { background: #25b875; }
+.legend-dot.appointment { background: #3074b0; } .legend-dot.feeding { background: #25b875; }
 .legend-dot.follow-up { background: #7550b8; } .legend-dot.deworming { background: #c76b32; }
 .legend-dot.vitamin-a { background: #c49a0b; } .legend-dot.home-visit { background: #21a89a; }
 .legend-dot.report { background: #c43d88; }
@@ -299,7 +299,7 @@ button, input, select { font: inherit; }
 .event-day-list { min-height: 97px; display: flex; flex-direction: column; gap: 8px; padding: 13px 28px 30px; }
 .day-event-card { min-height: 57px; display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; grid-template-rows: auto auto; align-items: center; gap: 4px 9px; padding: 7px 10px; border: 1px solid #aeb8c9; border-radius: 4px; box-shadow: 0 1px 3px rgba(16,29,86,.16); }
 .day-event-icon { grid-column: 1; grid-row: 1 / 3; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 4px; background: #19b9a7; color: #fff; }
-.day-event-icon.appointment { background: #347dbb; }
+.day-event-icon.appointment { background: #3074b0; }
 .day-event-icon.feeding { background: #25b875; }
 .day-event-icon.follow-up { background: #7550b8; }
 .day-event-icon.deworming { background: #c76b32; }

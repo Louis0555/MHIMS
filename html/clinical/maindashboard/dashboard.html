@@ -9,18 +9,19 @@
   <meta name="description"
     content="Clinical Personnel Dashboard - Municipal Health Office Information Management System (MHIMS), Municipality of Camaligan.">
 
-  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
 
   <!-- Iconify Icon Web Component Script -->
-  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" defer></script>
 
   <!-- Clinical Dashboard CSS -->
   <link rel="stylesheet" href="../../../css/clinical/maindashboard/dashboard.css" data-mhims-page-style>
+  <link rel="stylesheet" href="../../../css/clinical/maindashboard/dashboard-support.css">
   <link rel="stylesheet" href="../../../css/logout.css">
 
   <!-- Clinical Dashboard JS -->
@@ -41,7 +42,7 @@
       <div class="sidebar-top">
         <!-- MHIMS Crest Logo -->
         <a href="dashboard.html" class="sidebar-brand" title="MHIMS Clinical Portal">
-          <img src="../../../assets/images/MHIMS LOGO.png" alt="MHIMS Official Logo" class="sidebar-logo-img">
+          <img src="../../../assets/images/MHIMS-LOGO-dashboard.png" alt="MHIMS Official Logo" class="sidebar-logo-img" width="125" height="127" fetchpriority="high">
         </a>
 
         <!-- Navigation Modules List -->
@@ -53,10 +54,10 @@
               <iconify-icon icon="mingcute:down-line" class="nav-chevron" width="18" height="18"></iconify-icon>
             </button>
             <div class="nav-submenu">
-              <a href="../residentcare/dashboard.html" class="submenu-item"><iconify-icon icon="ant-design:home-filled" width="18" height="18"></iconify-icon><span>Dashboard</span></a>
-              <a href="../residentcare/patient.html" class="submenu-item"><iconify-icon icon="solar:user-bold" width="18" height="18"></iconify-icon><span>Patient</span></a>
-              <a href="../residentcare/queuing.html" class="submenu-item"><iconify-icon icon="fluent:people-queue-24-filled" width="18" height="18"></iconify-icon><span>Queuing</span></a>
-              <a href="../residentcare/calendarview.html" class="submenu-item"><iconify-icon icon="boxicons:calendar-alt-filled" width="18" height="18"></iconify-icon><span>Calendar View</span></a>
+              <a href="../residentcare/dashboard.html" class="submenu-item" aria-label="ResidentCare Dashboard"><iconify-icon icon="ant-design:home-filled" width="18" height="18"></iconify-icon><span>Dashboard</span></a>
+              <a href="../residentcare/patient.html" class="submenu-item" aria-label="ResidentCare Patient"><iconify-icon icon="solar:user-bold" width="18" height="18"></iconify-icon><span>Patient</span></a>
+              <a href="../residentcare/queuing.html" class="submenu-item" aria-label="ResidentCare Queuing"><iconify-icon icon="fluent:people-queue-24-filled" width="18" height="18"></iconify-icon><span>Queuing</span></a>
+              <a href="../residentcare/calendarview.html" class="submenu-item" aria-label="ResidentCare Calendar View"><iconify-icon icon="boxicons:calendar-alt-filled" width="18" height="18"></iconify-icon><span>Calendar View</span></a>
             </div>
           </div>
           <div class="nav-dropdown">
@@ -65,11 +66,11 @@
               <iconify-icon icon="mingcute:down-line" class="nav-chevron" width="18" height="18"></iconify-icon>
             </button>
             <div class="nav-submenu">
-              <a href="../maternatrack/dashboard.html" class="submenu-item"><iconify-icon icon="ant-design:home-filled" width="18" height="18"></iconify-icon><span>Dashboard</span></a>
-              <a href="../maternatrack/patientrecords.html" class="submenu-item"><iconify-icon icon="solar:user-bold" width="18" height="18"></iconify-icon><span>Patient Records</span></a>
-              <a href="../maternatrack/consultationlog.html" class="submenu-item"><iconify-icon icon="mdi:clipboard-text-clock" width="18" height="18"></iconify-icon><span>Consultation Log</span></a>
-              <a href="../maternatrack/queuing.html" class="submenu-item"><iconify-icon icon="fluent:people-queue-24-filled" width="18" height="18"></iconify-icon><span>Queuing</span></a>
-              <a href="../maternatrack/calendarview.html" class="submenu-item"><iconify-icon icon="boxicons:calendar-alt-filled" width="18" height="18"></iconify-icon><span>Calendar View</span></a>
+              <a href="../maternatrack/dashboard.html" class="submenu-item" aria-label="MaternaTrack Dashboard"><iconify-icon icon="ant-design:home-filled" width="18" height="18"></iconify-icon><span>Dashboard</span></a>
+              <a href="../maternatrack/patientrecords.html" class="submenu-item" aria-label="MaternaTrack Patient Records"><iconify-icon icon="solar:user-bold" width="18" height="18"></iconify-icon><span>Patient Records</span></a>
+              <a href="../maternatrack/consultationlog.html" class="submenu-item" aria-label="MaternaTrack Consultation Log"><iconify-icon icon="mdi:clipboard-text-clock" width="18" height="18"></iconify-icon><span>Consultation Log</span></a>
+              <a href="../maternatrack/queuing.html" class="submenu-item" aria-label="MaternaTrack Queuing"><iconify-icon icon="fluent:people-queue-24-filled" width="18" height="18"></iconify-icon><span>Queuing</span></a>
+              <a href="../maternatrack/calendarview.html" class="submenu-item" aria-label="MaternaTrack Calendar View"><iconify-icon icon="boxicons:calendar-alt-filled" width="18" height="18"></iconify-icon><span>Calendar View</span></a>
             </div>
           </div>
           <div class="nav-dropdown">
@@ -78,11 +79,11 @@
               <iconify-icon icon="mingcute:down-line" class="nav-chevron" width="18" height="18"></iconify-icon>
             </button>
             <div class="nav-submenu">
-              <a href="../nutritrack/dashboard.html" class="submenu-item"><iconify-icon icon="ant-design:home-filled" width="18" height="18"></iconify-icon><span>Dashboard</span></a>
-              <a href="../nutritrack/childrecords.html" class="submenu-item"><iconify-icon icon="solar:user-bold" width="18" height="18"></iconify-icon><span>Child Records</span></a>
-              <a href="../nutritrack/queuing.html" class="submenu-item"><iconify-icon icon="fluent:people-queue-24-filled" width="18" height="18"></iconify-icon><span>Queuing</span></a>
-              <a href="../nutritrack/interventionlog.html" class="submenu-item"><iconify-icon icon="icon-park-solid:notebook" width="18" height="18"></iconify-icon><span>Intervention Log</span></a>
-              <a href="../nutritrack/calendarview.html" class="submenu-item"><iconify-icon icon="boxicons:calendar-alt-filled" width="18" height="18"></iconify-icon><span>Calendar View</span></a>
+              <a href="../nutritrack/dashboard.html" class="submenu-item" aria-label="NutriTrack Dashboard"><iconify-icon icon="ant-design:home-filled" width="18" height="18"></iconify-icon><span>Dashboard</span></a>
+              <a href="../nutritrack/childrecords.html" class="submenu-item" aria-label="NutriTrack Child Records"><iconify-icon icon="solar:user-bold" width="18" height="18"></iconify-icon><span>Child Records</span></a>
+              <a href="../nutritrack/queuing.html" class="submenu-item" aria-label="NutriTrack Queuing"><iconify-icon icon="fluent:people-queue-24-filled" width="18" height="18"></iconify-icon><span>Queuing</span></a>
+              <a href="../nutritrack/interventionlog.html" class="submenu-item" aria-label="NutriTrack Intervention Log"><iconify-icon icon="icon-park-solid:notebook" width="18" height="18"></iconify-icon><span>Intervention Log</span></a>
+              <a href="../nutritrack/calendarview.html" class="submenu-item" aria-label="NutriTrack Calendar View"><iconify-icon icon="boxicons:calendar-alt-filled" width="18" height="18"></iconify-icon><span>Calendar View</span></a>
             </div>
           </div>
           <div class="nav-dropdown">
@@ -91,10 +92,10 @@
               <iconify-icon icon="mingcute:down-line" class="nav-chevron" width="18" height="18"></iconify-icon>
             </button>
             <div class="nav-submenu">
-              <a href="../tbcare/dashboard.html" class="submenu-item"><iconify-icon icon="ant-design:home-filled" width="18" height="18"></iconify-icon><span>Dashboard</span></a>
-              <a href="../tbcare/patient.html" class="submenu-item"><iconify-icon icon="solar:user-bold" width="18" height="18"></iconify-icon><span>Patient</span></a>
-              <a href="../tbcare/queuing.html" class="submenu-item"><iconify-icon icon="fluent:people-queue-24-filled" width="18" height="18"></iconify-icon><span>Queuing</span></a>
-              <a href="../tbcare/calendarview.html" class="submenu-item"><iconify-icon icon="boxicons:calendar-alt-filled" width="18" height="18"></iconify-icon><span>Calendar View</span></a>
+              <a href="../tbcare/dashboard.html" class="submenu-item" aria-label="TBCare Dashboard"><iconify-icon icon="ant-design:home-filled" width="18" height="18"></iconify-icon><span>Dashboard</span></a>
+              <a href="../tbcare/patient.html" class="submenu-item" aria-label="TBCare Patient"><iconify-icon icon="solar:user-bold" width="18" height="18"></iconify-icon><span>Patient</span></a>
+              <a href="../tbcare/queuing.html" class="submenu-item" aria-label="TBCare Queuing"><iconify-icon icon="fluent:people-queue-24-filled" width="18" height="18"></iconify-icon><span>Queuing</span></a>
+              <a href="../tbcare/calendarview.html" class="submenu-item" aria-label="TBCare Calendar View"><iconify-icon icon="boxicons:calendar-alt-filled" width="18" height="18"></iconify-icon><span>Calendar View</span></a>
             </div>
           </div>
           <div class="nav-dropdown">
@@ -103,8 +104,8 @@
               <iconify-icon icon="mingcute:down-line" class="nav-chevron" width="18" height="18"></iconify-icon>
             </button>
             <div class="nav-submenu">
-              <a href="../pharmacy/dashboard.html" class="submenu-item"><iconify-icon icon="griddy-icons:pills-alt-02-filled" width="18" height="18"></iconify-icon><span>Medicine</span></a>
-              <a href="../pharmacy/patient.html" class="submenu-item"><iconify-icon icon="solar:user-bold" width="18" height="18"></iconify-icon><span>Patient</span></a>
+              <a href="../pharmacy/dashboard.html" class="submenu-item" aria-label="Pharmacy Medicine"><iconify-icon icon="griddy-icons:pills-alt-02-filled" width="18" height="18"></iconify-icon><span>Medicine</span></a>
+              <a href="../pharmacy/patient.html" class="submenu-item" aria-label="Pharmacy Patient"><iconify-icon icon="solar:user-bold" width="18" height="18"></iconify-icon><span>Patient</span></a>
             </div>
           </div>
           <a href="../statistics/dashboard.html" class="nav-item-btn"><iconify-icon icon="mdi:google-analytics" width="22" height="22"></iconify-icon><span>Statistics</span></a>
@@ -156,7 +157,7 @@
                 <div class="metric-icon-circle blue">
                   <iconify-icon icon="bi:people-fill" width="38" height="38"></iconify-icon>
                 </div>
-                <h3 class="metric-title">Registered<br>Resident</h3>
+                <h2 class="metric-title">Registered<br>Resident</h2>
               </div>
               <div class="metric-value">12,482</div>
               <div class="metric-trend">
@@ -171,7 +172,7 @@
                 <div class="metric-icon-circle coral">
                   <iconify-icon icon="healthicons:lungs" width="39" height="39"></iconify-icon>
                 </div>
-                <h3 class="metric-title">Active TB-Dots<br>Patients</h3>
+                <h2 class="metric-title">Active TB-Dots<br>Patients</h2>
               </div>
               <div class="metric-value">5</div>
               <div class="metric-trend">
@@ -186,7 +187,7 @@
                 <div class="metric-icon-circle pink">
                   <iconify-icon icon="fa6-solid:person-breastfeeding" width="40" height="40"></iconify-icon>
                 </div>
-                <h3 class="metric-title">Prenatal visits<br>this month</h3>
+                <h2 class="metric-title">Prenatal visits<br>this month</h2>
               </div>
               <div class="metric-value">25</div>
               <div class="metric-trend">
@@ -201,7 +202,7 @@
                 <div class="metric-icon-circle amber">
                   <iconify-icon icon="griddy-icons:pills-alt-02-filled" width="37" height="37"></iconify-icon>
                 </div>
-                <h3 class="metric-title">Pharmacy low-<br>stock alert</h3>
+                <h2 class="metric-title">Pharmacy low-<br>stock alert</h2>
               </div>
               <div class="metric-value">5</div>
               <div class="metric-trend">
@@ -232,7 +233,7 @@
                 </div>
                 <div class="activity-details">
                   <span class="activity-time">08:00 AM – 12:00 PM</span>
-                  <h4 class="activity-title">Barangay Health Consultation</h4>
+                  <h3 class="activity-title">Barangay Health Consultation</h3>
                   <span class="activity-location">Location: Barangay Marupit</span>
                 </div>
               </div>
@@ -246,7 +247,7 @@
                 </div>
                 <div class="activity-details">
                   <span class="activity-time">08:00 AM – 12:00 PM</span>
-                  <h4 class="activity-title">Barangay Health Consultation</h4>
+                  <h3 class="activity-title">Barangay Health Consultation</h3>
                   <span class="activity-location">Location: Barangay San Ramon</span>
                 </div>
               </div>
@@ -260,7 +261,7 @@
                 </div>
                 <div class="activity-details">
                   <span class="activity-time">08:00 AM – 12:00 PM</span>
-                  <h4 class="activity-title">Barangay Health Consultation</h4>
+                  <h3 class="activity-title">Barangay Health Consultation</h3>
                   <span class="activity-location">Location: Barangay San Marcos</span>
                 </div>
               </div>
@@ -273,7 +274,7 @@
                 </div>
                 <div class="activity-details">
                   <span class="activity-time">08:00 AM – 12:00 PM</span>
-                  <h4 class="activity-title">Child Immunization Clinic</h4>
+                  <h3 class="activity-title">Child Immunization Clinic</h3>
                   <span class="activity-location">Location: Barangay San Roque</span>
                 </div>
               </div>
@@ -286,7 +287,7 @@
                 </div>
                 <div class="activity-details">
                   <span class="activity-time">01:00 PM – 04:00 PM</span>
-                  <h4 class="activity-title">Maternal Health Checkup</h4>
+                  <h3 class="activity-title">Maternal Health Checkup</h3>
                   <span class="activity-location">Location: Barangay San Pablo</span>
                 </div>
               </div>
@@ -299,7 +300,7 @@
                 </div>
                 <div class="activity-details">
                   <span class="activity-time">08:00 AM – 11:00 AM</span>
-                  <h4 class="activity-title">Nutrition Screening &amp; Counseling</h4>
+                  <h3 class="activity-title">Nutrition Screening &amp; Counseling</h3>
                   <span class="activity-location">Location: Barangay San Marcos</span>
                 </div>
               </div>
@@ -386,7 +387,7 @@
                 <iconify-icon icon="energy-icons:ai-sparkle-20-bold" width="20" height="20"></iconify-icon>
                 <h2 id="aiSummaryTitle" class="ai-heading">AI Analytics Summary</h2>
               </div>
-              <a href="#aiSummary" class="ai-view-all">View All Summary</a>
+              <a href="../statistics/dashboard.html" class="ai-view-all">View All Summary</a>
             </div>
 
             <div class="ai-cards-list">
@@ -396,7 +397,7 @@
                   <iconify-icon icon="icon-park-solid:caution" width="24" height="24"></iconify-icon>
                 </div>
                 <div class="ai-card-content">
-                  <h4 class="ai-card-title">Increased Undernutrition Risk</h4>
+                  <h3 class="ai-card-title">Increased Undernutrition Risk</h3>
                   <p class="ai-card-desc">15% rise in underweight cases in Brgy. San Pablo ; add nutrition support and
                     monitoring.</p>
                 </div>
@@ -408,7 +409,7 @@
                   <iconify-icon icon="mdi:chart-timeline-variant" width="24" height="24"></iconify-icon>
                 </div>
                 <div class="ai-card-content">
-                  <h4 class="ai-card-title">Positive Maternal Care Trend</h4>
+                  <h3 class="ai-card-title">Positive Maternal Care Trend</h3>
                   <p class="ai-card-desc">Prenatal visit compliance improved by 18% this month. Continue current outreach
                     and education activities.</p>
                 </div>
@@ -420,7 +421,7 @@
                   <iconify-icon icon="bi:bell-fill"  width="24" height="24"></iconify-icon>
                 </div>
                 <div class="ai-card-content">
-                  <h4 class="ai-card-title">TBCare Follow-up Reminder</h4>
+                  <h3 class="ai-card-title">TBCare Follow-up Reminder</h3>
                   <p class="ai-card-desc">3 patients are due for sputum examination this week. Please coordinate with the
                     nearest barangay health worker.</p>
                 </div>
@@ -431,7 +432,7 @@
                   <iconify-icon icon="fa6-solid:syringe" width="24" height="24"></iconify-icon>
                 </div>
                 <div class="ai-card-content">
-                  <h4 class="ai-card-title">Immunization Follow-up Priority</h4>
+                  <h3 class="ai-card-title">Immunization Follow-up Priority</h3>
                   <p class="ai-card-desc">12 children are due for scheduled immunizations this month. Coordinate reminders
                     with barangay health workers.</p>
                 </div>
@@ -442,7 +443,7 @@
                   <iconify-icon icon="healthicons:lungs" width="24" height="24"></iconify-icon>
                 </div>
                 <div class="ai-card-content">
-                  <h4 class="ai-card-title">TB Treatment Adherence</h4>
+                  <h3 class="ai-card-title">TB Treatment Adherence</h3>
                   <p class="ai-card-desc">3 patients have missed a scheduled follow-up. Contact care teams to verify their
                     status and coordinate next steps.</p>
                 </div>
@@ -453,7 +454,7 @@
                   <iconify-icon icon="fa6-solid:pills" width="24" height="24"></iconify-icon>
                 </div>
                 <div class="ai-card-content">
-                  <h4 class="ai-card-title">Medicine Reorder Watch</h4>
+                  <h3 class="ai-card-title">Medicine Reorder Watch</h3>
                   <p class="ai-card-desc">4 essential medicines are nearing their reorder thresholds. Review stock and
                     coordinate replenishment.</p>
                 </div>

@@ -1,4 +1,5 @@
 import "./shared/form-select";
+import "./shared/required-field-indicators";
 
 document.addEventListener('DOMContentLoaded', () => {
   if (document.querySelector('.logout-dialog')) return;

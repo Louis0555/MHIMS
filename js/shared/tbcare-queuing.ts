@@ -303,7 +303,7 @@ function initializeTbCareQueue() {
   filterButton?.addEventListener("click", event => event.stopPropagation());
   document.addEventListener("click", () => filterMenu?.classList.remove("show"));
 
-  filterMenu?.querySelectorAll<HTMLAnchorElement>(".filter-menu-item").forEach(option => {
+  filterMenu?.querySelectorAll<HTMLButtonElement>(".filter-menu-item").forEach(option => {
     option.addEventListener("click", () => {
       const value = option.dataset.category;
       if (!value) return;

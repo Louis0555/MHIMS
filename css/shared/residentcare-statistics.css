@@ -1,3 +1,36 @@
+html[data-statistics-view="residentcare"] .statistics-main > :not(#residentcareStatisticsView),
+html[data-statistics-view="maternatrack"] .statistics-main > :not(#maternaStatisticsView),
+html[data-statistics-view="nutritrack"] .statistics-main > :not(#nutriStatisticsView),
+html[data-statistics-view="tbcare"] .statistics-main > :not(#tbcareStatisticsView) {
+  display: none !important;
+}
+
+html[data-statistics-view="residentcare"] #residentcareStatisticsView[hidden],
+html[data-statistics-view="maternatrack"] #maternaStatisticsView[hidden],
+html[data-statistics-view="nutritrack"] #nutriStatisticsView[hidden],
+html[data-statistics-view="tbcare"] #tbcareStatisticsView[hidden] {
+  display: flex !important;
+}
+
+@keyframes statistics-view-transition {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.statistics-main {
+  animation: statistics-view-transition 180ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .statistics-main {
+    animation: none;
+  }
+}
+
 .statistics-main.residentcare-statistics-mode > .statistics-header,
 .statistics-main.residentcare-statistics-mode > .overview-tab,
 .statistics-main.residentcare-statistics-mode > .statistics-summary,

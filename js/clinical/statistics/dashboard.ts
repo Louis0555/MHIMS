@@ -8,6 +8,14 @@ interface TrendView {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  const requestedView = new URLSearchParams(window.location.search).get("view");
+  if (
+    requestedView === "residentcare"
+    || requestedView === "maternatrack"
+    || requestedView === "nutritrack"
+    || requestedView === "tbcare"
+  ) return;
+
   function getElement<T extends HTMLElement>(id: string): T {
     const element = document.getElementById(id);
     if (!element) throw new Error(`Required municipal statistics element #${id} was not found.`);

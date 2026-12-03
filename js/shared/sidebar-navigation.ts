@@ -80,7 +80,12 @@ async function updatePageStyles(page: Document, pageUrl: URL): Promise<void> {
       link.addEventListener("load", () => resolve(), { once: true });
       link.addEventListener("error", () => reject(new Error(`Unable to load stylesheet: ${href}`)), { once: true });
     }));
-    document.head.insertBefore(link, sharedStylesheet ?? null);
+    const insertAfterSharedStyles = link.hasAttribute("data-mhims-after-shared-styles")
+      || /\/calendar-page(?:-[^/]+)?\.css$/i.test(new URL(link.href).pathname);
+    const insertionPoint = insertAfterSharedStyles
+      ? sharedStylesheet?.nextSibling ?? null
+      : sharedStylesheet ?? null;
+    document.head.insertBefore(link, insertionPoint);
   });
 
   try {
@@ -182,6 +187,20 @@ function replacePageMarkup(page: Document, targetUrl: URL): void {
     throw new Error("The requested page does not contain the MHIMS portal layout.");
   }
 
+  const statisticsView = targetUrl.pathname === "/html/clinical/statistics/dashboard.html"
+    ? targetUrl.searchParams.get("view")
+    : null;
+  if (
+    statisticsView === "residentcare"
+    || statisticsView === "maternatrack"
+    || statisticsView === "nutritrack"
+    || statisticsView === "tbcare"
+  ) {
+    document.documentElement.dataset.statisticsView = statisticsView;
+  } else {
+    delete document.documentElement.dataset.statisticsView;
+  }
+
   synchronizeSidebar(nextShell, targetUrl);
   currentMain.replaceWith(document.importNode(nextMain, true));
 
@@ -191,6 +210,7 @@ function replacePageMarkup(page: Document, targetUrl: URL): void {
     .filter((element) => !element.classList.contains("dashboard-layout"))
     .map((element) => document.importNode(element, true));
 
+  document.body.className = page.body.className;
   document.body.replaceChildren(
     currentShell,
     ...routeNodes,
@@ -383,6 +403,7 @@ function addStatisticsDropdown(): void {
     const anchor = document.createElement("a");
     anchor.className = "submenu-item";
     anchor.href = item.href;
+    if (item.dashboard) anchor.setAttribute("aria-label", "Statistics Dashboard");
     if (!item.dashboard) anchor.dataset.statisticsModule = "";
     const itemUrl = new URL(item.href, window.location.origin);
     const isActiveModule = !item.dashboard

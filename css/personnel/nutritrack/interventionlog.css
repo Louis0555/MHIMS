@@ -28,6 +28,11 @@
   font-size: 12px;
 }
 
+.intervention-log-page .header-search-wrap .search-input-field {
+  width: 360px;
+  padding-right: 38px;
+}
+
 .intervention-log-page .search-icon {
   position: absolute;
   top: 50%;
@@ -453,7 +458,7 @@ body.intervention-modal-open {
   }
 
   .intervention-log-page .header-search-wrap,
-  .intervention-log-page .search-input-field {
+  .intervention-log-page .header-search-wrap .search-input-field {
     width: 100%;
   }
 

@@ -135,7 +135,7 @@ export function initializeTBCareCalendar(): void {
   }
 
   function canManageEvent(calendarEvent: TBCareCalendarEvent): boolean {
-    return calendarEvent.type === "tb-event";
+    return calendarEvent.type === "tb-event" || calendarEvent.type === "regional-seminar";
   }
 
   function renderEventDay(date: Date, dayEvents: TBCareCalendarEvent[]): void {
@@ -203,8 +203,8 @@ export function initializeTBCareCalendar(): void {
       editButton.disabled = !canManageEvent(calendarEvent);
       deleteButton.disabled = !canManageEvent(calendarEvent);
       if (!canManageEvent(calendarEvent)) {
-        editButton.title = "Only TB Event entries can be edited.";
-        deleteButton.title = "Only TB Event entries can be deleted.";
+        editButton.title = "Only TB Events and Regional Seminars can be edited.";
+        deleteButton.title = "Only TB Events and Regional Seminars can be deleted.";
       }
       actions.append(deleteButton, editButton);
       card.appendChild(actions);

@@ -8,6 +8,16 @@
   min-width: 0;
 }
 
+@media screen and (min-width: 761px) {
+  .dashboard-layout > .sidebar {
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    height: 100vh;
+    height: 100dvh;
+  }
+}
+
 .dashboard-layout > .main-content {
   flex: 1 1 0;
   min-width: 0;

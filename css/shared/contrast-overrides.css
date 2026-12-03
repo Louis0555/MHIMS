@@ -1,0 +1,121 @@
+:root {
+  --table-header-bg: #536f97;
+  --card-header-bg: #536f97;
+}
+
+.weekday {
+  background-color: #101d56;
+}
+
+.queue-table th,
+.patient-table thead th,
+.pharmacy-table th,
+.pharmacy-dispensed-table th,
+.intervention-log-table th {
+  background-color: #5c769c;
+}
+
+.queue-table th,
+.patient-table thead th {
+  background-color: #101d56;
+}
+
+.btn-trimester-dropdown {
+  background-color: #536f97;
+}
+
+.event-pill.lab,
+.event-pill.consultation,
+.event-pill.vaccine,
+.event-pill.feeding,
+.event-pill.event,
+.event-pill.vitamin-a,
+.event-pill.lab-exam,
+.event-pill.tb-event,
+.event-pill.regional-seminar,
+.event-pill.home-visit,
+.event-pill.vaccination {
+  color: #101d56;
+}
+
+.event-pill.deworming {
+  color: #000;
+}
+
+.add-event-btn,
+.btn-save-event,
+.btn-close-event,
+.btn-close-empty-day,
+.btn-close-event-day,
+.btn-add-record,
+.btn-receive-stock,
+.dialog-submit,
+.dispense-submit,
+.queue-count,
+.waiting-badge-pill {
+  color: #101d56;
+}
+
+.status-badge.waiting,
+.status-pill.status-warning,
+.status-pill.monitor,
+.status-pill.status-monitor,
+.risk-pill.medium-risk,
+.prenatal-risk-tag.medium-risk,
+.stock-status.low-stock {
+  color: #735000;
+}
+
+.day-number {
+  color: #556579;
+}
+
+.calendar-day.outside-month .day-number,
+.outside-month .day-number {
+  color: #765208;
+}
+
+body .view-action-divider {
+  color: #64748b !important;
+}
+
+.trend-stat.up,
+.trend-stat.down-good {
+  color: #147a36;
+}
+
+.patient-address,
+.patient-address-text,
+.patient-col-address,
+.cp-demographics,
+.queue-sort-note,
+.activity-time,
+.activity-location,
+.trend-period {
+  color: #556579;
+}
+
+.activity-item .activity-details > span,
+.activity-item .activity-details > small,
+.queue-patient-info small {
+  color: #556579 !important;
+}
+
+.statistics-page .panel-heading p,
+.statistics-page .chart-note {
+  color: #596574;
+}
+
+.statistics-page .actions-column small {
+  color: #596574;
+}
+
+.statistics-page .chart-container svg text {
+  fill: #596574;
+}
+
+body input::placeholder,
+body textarea::placeholder {
+  color: #556579 !important;
+  opacity: 1 !important;
+}

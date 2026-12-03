@@ -31,7 +31,7 @@
 .event-pill { display: inline-flex; max-width: 100%; align-items: center; gap: 3px; overflow: hidden; padding: 2px 5px; border-radius: 4px; color: #fff; font-size: 9px; font-weight: 700; line-height: 1.15; text-overflow: ellipsis; white-space: nowrap; }
 .event-pill iconify-icon { font-size: 9px; }
 .event-pill.consultation, .legend-dot.consultation { background: #e1a924; }
-.event-pill.drug-refill, .legend-dot.drug-refill { background: #347dbb; }
+.event-pill.drug-refill, .legend-dot.drug-refill { background: #3074b0; }
 .event-pill.lab-exam, .legend-dot.lab-exam { background: #20b66a; }
 .event-pill.contact-tracing, .legend-dot.contact-tracing { background: #7950c9; }
 .event-pill.fhsis-report, .legend-dot.fhsis-report { background: #c43d88; }
@@ -87,7 +87,7 @@
 .day-event-actions button[data-action="delete"] { color: #e54848; }
 .day-event-icon { display: grid; width: 40px; height: 34px; place-items: center; border-radius: 4px; background: #20b66a; color: #fff; }
 .day-event-icon.consultation { background: #e1a924; }
-.day-event-icon.drug-refill { background: #347dbb; }
+.day-event-icon.drug-refill { background: #3074b0; }
 .day-event-icon.contact-tracing { background: #7950c9; }
 .day-event-icon.fhsis-report { background: #c43d88; }
 .day-event-icon.tb-event, .day-event-icon.regional-seminar { background: #20a99d; }

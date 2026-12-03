@@ -16,6 +16,7 @@ interface CalendarEvent {
   date: string;
   title: string;
   category: InterventionCategory;
+  isMeeting?: boolean;
   time?: string;
   description?: string;
   status: InterventionStatus;
@@ -58,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
     { id: "nutri-2", date: "2026-10-05", title: "Report - Week 1", category: "report", status: "Completed" },
     { id: "nutri-3", date: "2026-10-10", title: "Home Visit", category: "home-visit", status: "Upcoming" },
     { id: "nutri-4", date: "2026-10-10", title: "Feeding - Week 2", category: "feeding", status: "Upcoming" },
-    { id: "nutri-5", date: "2026-10-14", title: "BNS Meeting", category: "appointment", time: "13:00 - 14:00", description: "Barangay Nutrition Scholar meeting", status: "Upcoming" },
+    { id: "nutri-5", date: "2026-10-14", title: "BNS Meeting", category: "appointment", isMeeting: true, time: "13:00 - 14:00", description: "Barangay Nutrition Scholar meeting", status: "Upcoming" },
     { id: "nutri-6", date: "2026-10-17", title: "Deworming", category: "deworming", status: "Upcoming" },
     { id: "nutri-7", date: "2026-10-17", title: "Follow-up: 2nd Dose", category: "follow-up", status: "Upcoming" },
     { id: "nutri-8", date: "2026-10-20", title: "Feeding - Week 3", category: "feeding", status: "In Progress" },
@@ -95,6 +96,10 @@ document.addEventListener("DOMContentLoaded", () => {
   function setDayHeading(date: Date, numberElement: HTMLElement, labelElement: HTMLElement): void {
     numberElement.textContent = String(date.getDate());
     labelElement.textContent = `${monthNames[date.getMonth()]} ${date.getFullYear()} • ${weekdayNames[date.getDay()]}`.toUpperCase();
+  }
+
+  function canManageEvent(calendarEvent: CalendarEvent): boolean {
+    return calendarEvent.category === "appointment" && calendarEvent.isMeeting === true;
   }
 
   function renderEventDay(date: Date, dayEvents: CalendarEvent[]): void {
@@ -152,6 +157,13 @@ document.addEventListener("DOMContentLoaded", () => {
       editButton.dataset.action = "edit";
       editButton.dataset.eventId = calendarEvent.id;
       editButton.textContent = "Edit";
+      const canManage = canManageEvent(calendarEvent);
+      editButton.disabled = !canManage;
+      deleteButton.disabled = !canManage;
+      if (!canManage) {
+        editButton.title = "Only Meeting entries can be edited.";
+        deleteButton.title = "Only Meeting entries can be deleted.";
+      }
       actions.append(deleteButton, editButton);
       card.appendChild(actions);
 
@@ -309,6 +321,9 @@ document.addEventListener("DOMContentLoaded", () => {
       date: eventDate.value,
       title: eventTitle.value.trim(),
       category,
+      isMeeting: existingEvent?.isMeeting ?? (
+        category === "appointment" && /\bmeeting\b/i.test(eventTitle.value.trim())
+      ),
       time: eventTime.value || undefined,
       description: eventNotes.value.trim() || undefined,
       status: existingEvent?.status || "Upcoming"
@@ -336,6 +351,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const selectedEvent = events.find(calendarEvent => calendarEvent.id === eventId);
     if (!selectedEvent) return;
+    if (!canManageEvent(selectedEvent)) return;
     if (action === "edit") {
       openEditModal(selectedEvent);
       return;

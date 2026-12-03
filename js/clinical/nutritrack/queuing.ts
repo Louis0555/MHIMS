@@ -439,7 +439,7 @@ function setupEventListeners() {
 
     document.addEventListener('click', () => filterMenu.classList.remove('show'));
 
-    filterMenu.querySelectorAll<HTMLAnchorElement>('.filter-menu-item').forEach(item => {
+    filterMenu.querySelectorAll<HTMLButtonElement>('.filter-menu-item').forEach(item => {
       item.addEventListener('click', () => {
         const val = item.dataset.consultation;
         if (!val) return;

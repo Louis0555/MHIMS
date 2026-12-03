@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  programFilterMenu?.querySelectorAll<HTMLAnchorElement>('.filter-menu-item').forEach(item => {
+  programFilterMenu?.querySelectorAll<HTMLButtonElement>('.filter-menu-item').forEach(item => {
     item.addEventListener('click', event => {
       event.preventDefault();
       programFilterMenu.querySelectorAll('.filter-menu-item').forEach(option => option.classList.remove('selected'));

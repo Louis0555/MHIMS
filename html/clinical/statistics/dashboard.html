@@ -5,6 +5,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MHIMS - Municipal Statistics | Clinical</title>
+  <script>
+    (() => {
+      const view = new URLSearchParams(window.location.search).get("view");
+      if (view === "residentcare" || view === "maternatrack" || view === "nutritrack" || view === "tbcare") {
+        document.documentElement.dataset.statisticsView = view;
+      }
+    })();
+  </script>
   <link rel="icon" type="image/png" href="../../../assets/images/MHIMS LOGO.png">
   <meta name="description" content="Clinical statistics overview for MHIMS.">
   <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -1,10 +1,10 @@
 body.pharmacy-patient-page {
-  --sidebar-width: 214px;
+  --sidebar-width: 230px;
 }
 
 .pharmacy-patient-page .sidebar {
-  width: 214px;
-  flex: 0 0 214px;
+  width: 230px;
+  flex: 0 0 230px;
 }
 
 .pharmacy-patient-content {

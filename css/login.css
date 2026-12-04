@@ -18,7 +18,7 @@
 
   --tab-inactive-bg: #7894BC;
   --tab-inactive-hover: #6a88b2;
-  --tab-inactive-text: #ffffff;
+  --tab-inactive-text: #101D56;
 
   --border-slate: #7894BC;
   --border-light: #cbd5e1;
@@ -38,7 +38,7 @@
   --success-bg: #f0fdf4;
 
   /* Typography */
-  --font-sans: 'Inter';
+  --font-sans: 'Inter', sans-serif;
 
   /* Card Width */
   --card-max-width: 512px;
@@ -193,7 +193,7 @@ body {
 .card-subtitle {
   font-size: 15px;
   font-family: var(--font-sans);
-  color: #828282;
+  color: #767676;
   text-align: center;
   margin-bottom: 22px;
   font-weight: 500;
@@ -297,7 +297,7 @@ body {
 }
 
 .form-input::placeholder {
-  color: #BBBBBB;
+  color: #757575;
   font-weight: 600;
 }
 

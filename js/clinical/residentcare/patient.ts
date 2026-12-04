@@ -1,4 +1,5 @@
 import { showRecordNotice } from "../../shared/record-save-notice";
+import { showRequiredMessage } from "../../shared/required-field-indicators";
 import { activateQueueNavigation, consumeResidentCareQueuePatientDetail } from "../../shared/residentcare-queue-patient";
 import type { ResidentCareQueuePatientDetail } from "../../shared/residentcare-queue-patient";
 
@@ -1548,6 +1549,12 @@ document.addEventListener('DOMContentLoaded', () => {
       updatePatientProgress();
 
       if (invalidControls.length) {
+        invalidControls
+          .filter(control => control.matches('[data-required-group]'))
+          .forEach(group => {
+            const checkbox = group.querySelector<HTMLInputElement>('input[type="checkbox"]');
+            if (checkbox) showRequiredMessage(checkbox);
+          });
         const firstInvalid = invalidControls[0];
         const customSelect = firstInvalid.matches('select')
           ? customSelectControls.find(control => control.select === firstInvalid)

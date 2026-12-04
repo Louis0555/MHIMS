@@ -9,6 +9,7 @@ const fieldContainerSelector = [
 ].join(", ");
 const messageClass = "mhims-required-message";
 const targetClass = "mhims-required-field";
+const addDocumentListener = EventTarget.prototype.addEventListener.bind(document);
 
 function isRequiredControl(target: EventTarget | null): target is RequiredControl {
   return target instanceof HTMLInputElement
@@ -16,17 +17,28 @@ function isRequiredControl(target: EventTarget | null): target is RequiredContro
     || target instanceof HTMLTextAreaElement;
 }
 
-function getRadioGroup(control: RequiredControl): RequiredControl[] {
-  if (!(control instanceof HTMLInputElement) || control.type !== "radio" || !control.name || !control.form) {
+function getRelatedControls(control: RequiredControl): RequiredControl[] {
+  if (!(control instanceof HTMLInputElement)) {
     return [control];
   }
 
-  return Array.from(control.form.elements).filter(
-    (element): element is HTMLInputElement =>
-      element instanceof HTMLInputElement
-      && element.type === "radio"
-      && element.name === control.name,
-  );
+  if (control.type === "radio" && control.name && control.form) {
+    return Array.from(control.form.elements).filter(
+      (element): element is HTMLInputElement =>
+        element instanceof HTMLInputElement
+        && element.type === "radio"
+        && element.name === control.name,
+    );
+  }
+
+  if (control.type === "checkbox") {
+    const requiredGroup = control.closest<HTMLElement>("[data-required-group]");
+    if (requiredGroup) {
+      return Array.from(requiredGroup.querySelectorAll<HTMLInputElement>('input[type="checkbox"]'));
+    }
+  }
+
+  return [control];
 }
 
 function getFieldTarget(control: RequiredControl): HTMLElement {
@@ -44,8 +56,8 @@ function getFieldTarget(control: RequiredControl): HTMLElement {
   return control.parentElement ?? control.form ?? document.body;
 }
 
-function showRequiredMessage(control: RequiredControl): void {
-  const relatedControls = getRadioGroup(control);
+export function showRequiredMessage(control: RequiredControl): void {
+  const relatedControls = getRelatedControls(control);
   const target = getFieldTarget(control);
   const existingMessage = Array.from(target.children).find(
     (child) => child.classList.contains(messageClass),
@@ -69,10 +81,15 @@ function showRequiredMessage(control: RequiredControl): void {
 }
 
 function clearRequiredMessage(control: RequiredControl): void {
-  const relatedControls = getRadioGroup(control);
+  const relatedControls = getRelatedControls(control);
+  const requiredGroup = control instanceof HTMLInputElement && control.type === "checkbox"
+    ? control.closest<HTMLElement>("[data-required-group]")
+    : null;
   const isSatisfied = control instanceof HTMLInputElement && control.type === "radio"
     ? relatedControls.some((radio) => radio instanceof HTMLInputElement && radio.checked)
-    : !control.validity.valueMissing;
+    : requiredGroup
+      ? relatedControls.some((checkbox) => checkbox instanceof HTMLInputElement && checkbox.checked)
+      : !control.validity.valueMissing && !control.validity.customError;
 
   if (!isSatisfied) return;
 
@@ -88,15 +105,16 @@ function clearRequiredMessage(control: RequiredControl): void {
   });
 }
 
-document.addEventListener("invalid", (event) => {
+addDocumentListener("invalid", (event) => {
   const control = event.target;
-  if (!isRequiredControl(control) || !control.required || !control.validity.valueMissing) return;
+  if (!isRequiredControl(control)) return;
+  if (!control.validity.customError && (!control.required || !control.validity.valueMissing)) return;
 
   event.preventDefault();
   showRequiredMessage(control);
 }, true);
 
-document.addEventListener("submit", (event) => {
+addDocumentListener("submit", (event) => {
   const form = event.target;
   if (!(form instanceof HTMLFormElement) || !form.noValidate) return;
 
@@ -107,13 +125,17 @@ document.addEventListener("submit", (event) => {
 
 function handleFieldChange(event: Event): void {
   const control = event.target;
-  if (isRequiredControl(control) && control.required) clearRequiredMessage(control);
+  if (!isRequiredControl(control)) return;
+  const requiredGroup = control instanceof HTMLInputElement && control.type === "checkbox"
+    ? control.closest("[data-required-group]")
+    : null;
+  if (control.required || control.validity.customError || requiredGroup) clearRequiredMessage(control);
 }
 
-document.addEventListener("input", handleFieldChange);
-document.addEventListener("change", handleFieldChange);
+addDocumentListener("input", handleFieldChange);
+addDocumentListener("change", handleFieldChange);
 
-document.addEventListener("reset", (event) => {
+addDocumentListener("reset", (event) => {
   const form = event.target;
   if (!(form instanceof HTMLFormElement)) return;
 

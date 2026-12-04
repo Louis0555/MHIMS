@@ -1769,6 +1769,11 @@ iconify-icon {
   gap: 5px;
 }
 
+.guardian-relationship-field.mhims-required-field > .mhims-required-message {
+  position: static;
+  align-self: flex-end;
+}
+
 .form-label {
   font-size: 12px;
   font-weight: 700;

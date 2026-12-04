@@ -374,7 +374,7 @@
                   <strong id="dispensedDiagnosis"></strong>
                 </div>
                 <div class="dispensed-record-field">
-                  <span>With prescription?</span>
+                  <span>With prescription? </span>
                   <strong id="dispensedPrescription"></strong>
                 </div>
                 <div class="dispensed-record-field">
@@ -426,14 +426,14 @@
               <input id="dispensePhilhealth" name="philhealth" type="text" placeholder="If Member" autocomplete="off">
             </div>
             <fieldset class="inventory-field span-6 prescription-field">
-              <legend>With Prescription?</legend>
+              <legend>With Prescription? <span class="required-marker" aria-hidden="true">*</span></legend>
               <div class="prescription-options">
                 <label><input name="prescription" type="radio" value="Yes" required><span>Yes</span></label>
                 <label><input name="prescription" type="radio" value="No" required><span>No</span></label>
               </div>
             </fieldset>
             <div class="inventory-field span-8">
-              <label for="dispensePatientName">Patient / Resident Name</label>
+              <label for="dispensePatientName">Patient / Resident Name <span class="required-marker" aria-hidden="true">*</span></label>
               <input id="dispensePatientName" name="patientName" type="text" placeholder="e.g. Elena Aquino" required autocomplete="off">
             </div>
             <div class="inventory-field span-8">
@@ -446,7 +446,7 @@
           <h3 id="dispenseMedicineSection">MEDICINE</h3>
           <div class="inventory-field-grid">
             <div class="inventory-field span-8">
-              <label for="dispenseMedicineName">Medicine Name</label>
+              <label for="dispenseMedicineName">Medicine Name <span class="required-marker" aria-hidden="true">*</span></label>
               <input id="dispenseMedicineName" name="medicineName" type="text" list="dispenseMedicineOptions" placeholder="e.g Amoxicillin" required autocomplete="off">
               <datalist id="dispenseMedicineOptions"></datalist>
             </div>
@@ -459,11 +459,11 @@
               <input id="dispenseOnHand" name="onHand" type="text" placeholder="Select a medicine" disabled>
             </div>
             <div class="inventory-field span-4">
-              <label for="dispenseQuantity">Quantity to Dispense</label>
+              <label for="dispenseQuantity">Quantity to Dispense <span class="required-marker" aria-hidden="true">*</span></label>
               <input id="dispenseQuantity" name="quantity" type="number" min="1" step="1" placeholder="e.g 21" required>
             </div>
             <div class="inventory-field span-4">
-              <label for="dispenseFrequency">Frequency &amp; Duration</label>
+              <label for="dispenseFrequency">Frequency &amp; Duration <span class="required-marker" aria-hidden="true">*</span></label>
               <input id="dispenseFrequency" name="frequencyDuration" type="text" placeholder="e.g 3x daily for 7 days" required autocomplete="off">
             </div>
           </div>
@@ -476,7 +476,7 @@
               <input id="dispenseDate" name="dateDispensed" type="date" required>
             </div>
             <div class="inventory-field span-8">
-              <label for="dispenseBy">Dispensed By</label>
+              <label for="dispenseBy">Dispensed By <span class="required-marker" aria-hidden="true">*</span></label>
               <input id="dispenseBy" name="dispensedBy" type="text" placeholder="e.g. Elena Aquino" required autocomplete="off">
             </div>
           </div>

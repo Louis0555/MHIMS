@@ -459,6 +459,15 @@ body.modal-open .main-content { overflow: hidden; }
   border: 0;
 }
 
+.patient-modal .form-field.mhims-required-field > .mhims-required-message {
+  top: -8px;
+}
+
+.patient-modal .gender-field.mhims-required-field > .mhims-required-message,
+.patient-modal .diagnosis-field.mhims-required-field > .mhims-required-message {
+  top: -16px;
+}
+
 .lab-test-field { gap: 0; }
 
 .form-field label,

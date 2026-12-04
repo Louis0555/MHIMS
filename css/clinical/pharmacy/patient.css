@@ -394,13 +394,13 @@ body.pharmacy-patient-page {
 
 .dispense-dialog .dialog-actions .dispense-submit {
   border-color: #e6a52b;
-  width: 118px;
-  min-width: 118px;
-  padding-right: 4px;
-  padding-left: 4px;
+  width: auto;
+  min-width: 180px;
+  min-height: 36px;
+  padding: 8px 12px;
   background: #e6a52b;
   color: #fff;
-  font-size: 8px;
+  font-size: 12px;
   white-space: nowrap;
 }
 
